@@ -1,0 +1,15 @@
+spring:
+  security:
+    oauth2:
+      client:
+        provider:
+          zitadel:
+            issuer-uri: https://makersbnb-az0efj.eu1.zitadel.cloud
+        registration:
+          zitadel:
+            client-id: 401900890916662103
+            scope:
+              - openid
+              - profile
+              - email
+
