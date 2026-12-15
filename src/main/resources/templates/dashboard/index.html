@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öbèhi — Learn French Your Way</title>
+    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- Navbar -->
+    <div th:replace="~{components/navbar :: siteHeader}"></div>
+
+    <main class="dashboard">
+
+        <!-- Box 1: User & Current XP -->
+        <section class="card">
+            <header>
+                <span>Learner Profile</span>
+                <span>your progress</span>
+            </header>
+            <div class="card-row">
+                <h1 th:object="${username} ?: 'UserName'">UserName</h1>
+                <span class="xp-badge">⚡ <span th:object="${currentXp} ?: '1,250 XP'">1,250 XP</span></span>
+            </div>
+        </section>
+
+        <!-- Box 2: Continue Progress -->
+        <section class="card">
+            <header>
+                <span>Continue Progress</span>
+                <span th:text="${progressPercent} ?: '60%'">60%</span>
+            </header>
+            <progress value="60" max="100">60%</progress>
+            <div class="actions">
+                <a href="#start" class="btn btn-primary">Resume Lesson</a>
+                <a href="#method" class="btn btn-outline">Explore curriculum</a>
+            </div>
+        </section>
+
+        <!-- Box 3: Areas for Improvement -->
+        <section class="card">
+            <header>
+                <span>Areas for Improvement</span>
+                <span>Action Plan</span>
+            </header>
+            <ul>
+                <li>
+                    <span>Redo Hobbies</span>
+                    <a href="#redo-hobbies" class="btn btn-outline">Practice</a>
+                </li>
+                <li>
+                    <span>Redo Family</span>
+                    <a href="#redo-family" class="btn btn-outline">Practice</a>
+                </li>
+            </ul>
+        </section>
+
+
+
+    </main>
+
+    <footer>
+        <span>FOOTER PLEASE ADD MORE LATER </span>
+        <span>PLEASE FILL IN LATER </span>
+    </footer>
+</div>
+
+</body>
+</html>
