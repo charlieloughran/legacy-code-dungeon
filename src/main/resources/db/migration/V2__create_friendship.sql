@@ -1,6 +1,6 @@
-DROP TABLE IF EXISTS freindship;
+DROP TABLE IF EXISTS friendships;
 
-CREATE TABLE friendship (
+CREATE TABLE friendships (
     id bigserial PRIMARY KEY,
     user_id BIGINT NOT NULL REFERENCES users(id),
     friend_id BIGINT NOT NULL REFERENCES users(id),
