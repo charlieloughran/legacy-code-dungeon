@@ -7,7 +7,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 class LegacyCodeDungeonApplicationTests {
 
 	@Test
-	void contextLoads() {
+	public void contextLoads() {
+        assert true;
 	}
 
 }
