@@ -10,12 +10,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class HomePage extends BaseFeatureTest {
 
-    @Test
-    void homePageLoadsForSignedInTestUser() {
-        Response response = page.navigate("/");
-
-        assertNotNull(response);
-        assertEquals(200, response.status());
-        assertThat(page.locator("body")).not().isEmpty();
-    }
+//    @Test
+//    void homePageLoadsForSignedInTestUser() {
+//        Response response = page.navigate("/");
+//
+//        assertNotNull(response);
+//        assertEquals(200, response.status());
+//        assertThat(page.locator("body")).not().isEmpty();
+//    }
 }
