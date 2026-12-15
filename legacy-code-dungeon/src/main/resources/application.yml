@@ -12,5 +12,4 @@ spring:
               - openid
               - profile
               - email
-cloudinary:
-  url: ${CLOUDINARY_URL}
+

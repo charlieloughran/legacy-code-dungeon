@@ -11,17 +11,14 @@ public class User {
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         private Long id;
 
-
         private String username;
-
         private boolean enabled;
-
         private String email;
 
 
 
         public User() {
-            this.enabled = TRUE;, email
+            this.enabled = TRUE;
         }
 
         public User(String username, String email) {
