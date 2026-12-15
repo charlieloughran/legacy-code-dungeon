@@ -4,10 +4,10 @@ spring:
       client:
         provider:
           zitadel:
-            issuer-uri: https://makersbnb-az0efj.eu1.zitadel.cloud
+            issuer-uri: https://makersauth-298gjd.eu1.zitadel.cloud
         registration:
           zitadel:
-            client-id: 401900890916662103
+            client-id: 404074742442666721
             scope:
               - openid
               - profile
