@@ -12,8 +12,12 @@ public class User {
         private Long id;
 
         private String username;
-        private boolean enabled;
         private String email;
+        private boolean enabled;
+        private String bio;
+        private int xp;
+
+
 
 
 
@@ -25,6 +29,7 @@ public class User {
             this.username = username;
             this.email = email;
             this.enabled = TRUE;
+            this.xp = 0;
         }
 
 
