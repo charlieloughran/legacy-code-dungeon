@@ -37,8 +37,10 @@ public class User {
 public void setName(String name) {
 }
 
-public User(String username) {
+public User(String username, String email) {
         this.username = username;
+        this.email = email;
+
     }
 
 

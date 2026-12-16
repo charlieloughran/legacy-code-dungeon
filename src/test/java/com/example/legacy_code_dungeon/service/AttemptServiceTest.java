@@ -20,23 +20,25 @@ public class AttemptServiceTest {
     AttemptRepository attemptRepository;
 
     @Autowired
+    AttemptService attemptService;
+
+    @Autowired
     UserRepository userRepository;
 
     @Autowired
     LessonRepository lessonRepository;
 
     private User testUser;
-    private Attempt testAttempt;
     private Lesson exampleLesson;
 
 
     @BeforeEach
     public void setup(){
 
-        testUser = new User("test");
+        testUser = new User("test", "testuser@gmail.com");
         userRepository.save(testUser);
 
-        exampleLesson = new Lesson();
+        exampleLesson = new Lesson("family","MULTI_CHOICE",1);
         lessonRepository.save(exampleLesson);
 
     }
@@ -62,7 +64,7 @@ public class AttemptServiceTest {
 
 
         // Saving the user's attempt results
-        Attempt savedAttempt = AttemptService.recordAttempt(testUser.getId(), exampleLesson.getId(), xpEarned);
+        Attempt savedAttempt = attemptService.recordAttempt(testUser.getId(), exampleLesson.getId(), xpEarned);
 
 
         // Finding the user affected
