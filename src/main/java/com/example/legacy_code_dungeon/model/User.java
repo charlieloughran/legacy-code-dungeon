@@ -36,12 +36,12 @@ import static java.lang.Boolean.TRUE;
             this.enabled = TRUE;
         }
 
-        public User(String username, String email) {
+    public void setName(String name) {
+    }
+
+        public User(String username) {
             this.username = username;
-            this.email = email;
-            this.enabled = true;
-            this.xp = 0;
-        }
+                    }
 
 
 
