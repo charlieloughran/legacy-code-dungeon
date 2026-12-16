@@ -11,7 +11,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-@Table(name="lessons")
+@Table(name="LESSONS")
 public class Lesson {
 
     @Id
