@@ -18,7 +18,9 @@ public class Lesson {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String category;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
 
     @Column(name = "game_type")
     private String gameType;
@@ -26,7 +28,7 @@ public class Lesson {
     private Integer difficulty;
 
 
-    public Lesson(String category, String gameType, Integer difficulty){
+    public Lesson(Category category, String gameType, Integer difficulty){
         this.category = category;
         this.gameType = gameType;
         this.difficulty = difficulty;
