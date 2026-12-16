@@ -55,7 +55,7 @@ public class AttemptServiceTest {
 
     @Test
     // Saves a row in attempts an adds XpEarned to users in one transaction
-    public void attemptRecordedToUser(){
+    public void attemptAndXpEarnedRecordedToUser(){
         // XP learned in that lesson
         Integer xpEarned = 50;
 
@@ -79,4 +79,24 @@ public class AttemptServiceTest {
 
     }
 
-}
+    @Test
+    public void neitherAttemptNorXpSavedWhenLessonOrUserMissing() {
+        int xpEarned = 50;
+        int initialXP = testUser.getXp();
+        long initialAttemptCount = attemptRepository.count();
+
+        Assertions.assertThrows(
+                Exception.class,
+                () -> attemptService.recordAttempt(testUser.getId(), 7L, xpEarned)
+        );
+
+        User updatedUser = userRepository.findById(testUser.getId()).orElseThrow();
+
+        Assertions.assertEquals(initialAttemptCount, attemptRepository.count());
+        Assertions.assertEquals(initialXP, updatedUser.getXp());
+    }
+
+
+
+
+    }
