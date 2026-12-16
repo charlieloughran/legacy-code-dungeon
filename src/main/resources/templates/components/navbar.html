@@ -11,6 +11,9 @@
         <a href="#leaderboard" class="nav-link">Leaderboard</a>
         <a href="#dashboard" class="nav-link">Dashboard</a>
         <a href="#profile" class="nav-link">Profile</a>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-outline">Log out</button>
+        </form>
         <a href="#courses" class="btn btn-outline">Explore Courses</a>
     </nav>
 </header>
