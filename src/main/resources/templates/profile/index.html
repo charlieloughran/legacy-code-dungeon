@@ -1,8 +1,36 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragments/layout :: layout('Profile', 'profile', ~{::section})}">
-<section>
+
     <h1>Profile</h1>
-    <p>Placeholder page.</p>
-</section>
+<!-- Card 1: Learner Profile -->
+        <section class="card">
+            <header>
+                <span>Learner Profile</span>
+            </header>
+            <div class="card-row">
+                <h1 th:text="${username}">UserName</h1>
+            </div>
+        </section>
+
+        <!-- Card 2: Level -->
+        <section class="card">
+            <div class="card-row">
+                <p>Level: <strong th:text="${currentLevel}">1</strong></p>
+            </div>
+        </section>
+
+        <!-- Card 3: XP -->
+        <section class="card">
+            <div class="card-row">
+                <p>XP: <strong th:text="${currentXp}">0</strong></p>
+            </div>
+        </section>
+
+        <!-- Card 4: XP Needed -->
+        <section class="card">
+            <div class="card-row">
+                <p>XP Needed: <strong th:text="${xpToNextLevel}">100</strong></p>
+            </div>
+        </section>
 </html>
