@@ -71,11 +71,11 @@ public class AttemptServiceTest {
         User updatedUser = userRepository.findById(testUser.getId()).orElseThrow();
 
 
-        Assertions.assertNotNull(savedAttempt.getId());
-        Assertions.assertEquals(testUser.getId(), savedAttempt.getUser().getId());
-        Assertions.assertEquals(exampleLesson.getId(), savedAttempt.getLesson().getId());
-        Assertions.assertEquals(xpEarned, savedAttempt.getXpEarned());
-        Assertions.assertEquals(initialXP + xpEarned, updatedUser.getXp());
+        Assertions.assertNotNull(savedAttempt.getId()); // Attempt exists
+        Assertions.assertEquals(testUser.getId(), savedAttempt.getUser().getId()); //recent attempt matches whats saved
+        Assertions.assertEquals(exampleLesson.getId(), savedAttempt.getLesson().getId()); //recent lesson matches the saved
+        Assertions.assertEquals(xpEarned, savedAttempt.getXpEarned()); // recent xp earned matches xp saved
+        Assertions.assertEquals(initialXP + xpEarned, updatedUser.getXp()); // user's XP has successfully been updated
 
     }
 
