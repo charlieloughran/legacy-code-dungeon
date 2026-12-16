@@ -22,7 +22,9 @@ public class AttemptService {
         this.lessonRepository = lessonRepository;
     }
     public Attempt recordAttempt(Long userId, Long lessonId, int xpEarned) {
-
+        if (xpEarned < 0){
+            throw new IllegalArgumentException("XP cannot be less than 0");
+        }
         User user = userRepository.findById(userId).orElseThrow();
         Lesson lesson = lessonRepository.findById(lessonId).orElseThrow();
 

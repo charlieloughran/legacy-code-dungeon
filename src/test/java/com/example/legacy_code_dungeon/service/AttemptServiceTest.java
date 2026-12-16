@@ -96,7 +96,22 @@ public class AttemptServiceTest {
         Assertions.assertEquals(initialXP, updatedUser.getXp());
     }
 
+    @Test
+    public void neitherAttemptNorXpSavedWhenXpIsInvalid() {
+        int invalidXp = -50;
+        int initialXP = testUser.getXp();
+        long initialAttemptCount = attemptRepository.count();
 
+        Assertions.assertThrows(
+                IllegalArgumentException.class,
+                () -> attemptService.recordAttempt(testUser.getId(), exampleLesson.getId(), invalidXp)
+        );
+
+        User updatedUser = userRepository.findById(testUser.getId()).orElseThrow();
+
+        Assertions.assertEquals(initialAttemptCount, attemptRepository.count());
+        Assertions.assertEquals(initialXP, updatedUser.getXp());
+    }
 
 
     }
