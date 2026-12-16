@@ -21,8 +21,8 @@
                 <span>your progress</span>
             </header>
             <div class="card-row">
-                <h1 th:object="${username} ?: 'UserName'">UserName</h1>
-                <span class="xp-badge">⚡ <span th:object="${currentXp} ?: '1,250 XP'">1,250 XP</span></span>
+                <h1 th:object="${username} ?: username">UserName</h1>
+                <span class="xp-badge">⚡ <span th:object="${currentxp} ?: currentxp">1,250 XP</span></span>
             </div>
         </section>
 
