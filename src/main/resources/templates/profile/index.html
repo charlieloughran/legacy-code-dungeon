@@ -1,20 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile — Legacy Code Dungeon</title>
-    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
-</head>
-<body>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Profile', 'profile', ~{::section})}">
 
-<div class="container">
-    <!-- Navbar -->
-    <div th:replace="~{components/navbar :: siteHeader}"></div>
-
-    <main class="dashboard">
-
-        <!-- Card 1: Learner Profile -->
+    <h1>Profile</h1>
+<!-- Card 1: Learner Profile -->
         <section class="card">
             <header>
                 <span>Learner Profile</span>
@@ -44,11 +33,4 @@
                 <p>XP Needed: <strong th:text="${xpToNextLevel}">100</strong></p>
             </div>
         </section>
-
-    </main>
-
-    <footer></footer>
-</div>
-
-</body>
 </html>

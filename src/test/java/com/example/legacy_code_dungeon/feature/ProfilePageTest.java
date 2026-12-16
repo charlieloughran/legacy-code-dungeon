@@ -38,7 +38,7 @@ public class ProfilePageTest extends BaseFeatureTest {
 
     @Test
     void profilePageShowsNameCurrentLevelXpAndXpToNextLevel() {
-        Response response = page.navigate("/profile/index");
+        Response response = page.navigate("/profile");
 
         assertNotNull(response);
         assertEquals(200, response.status());
@@ -53,7 +53,7 @@ public class ProfilePageTest extends BaseFeatureTest {
         defaultUser.setXp(0);
         userRepository.save(defaultUser);
 
-        Response response = page.navigate("/profile/index");
+        Response response = page.navigate("/profile");
 
         assertNotNull(response);
         assertEquals(200, response.status());
