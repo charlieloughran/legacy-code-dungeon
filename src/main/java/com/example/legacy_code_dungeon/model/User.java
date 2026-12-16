@@ -28,22 +28,11 @@ import static java.lang.Boolean.TRUE;
         private int xp;
 
 
-
-
-
         public User() {
             this.enabled = TRUE;
         }
-
-    public void setName(String name) {
-    }
-
-        public User(String username) {
-            this.username = username;
-                    }
+}
 
 
 
-
-    }
 

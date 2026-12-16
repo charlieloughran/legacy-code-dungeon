@@ -22,13 +22,14 @@ public class Lesson {
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "game_type")
-    private String gameType;
+    private GameType gameType;
 
     private Integer difficulty;
 
 
-    public Lesson(Category category, String gameType, Integer difficulty){
+    public Lesson(Category category, GameType gameType, Integer difficulty){
         this.category = category;
         this.gameType = gameType;
         this.difficulty = difficulty;

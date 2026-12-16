@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Table(name="MATCH_THE_PAIRS")
 
-public class Attempt {
+public class MatchThePairs {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

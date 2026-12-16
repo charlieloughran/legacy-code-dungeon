@@ -26,7 +26,7 @@ public class Word {
     private Language language;
 
     private String text;
-    private boolean verified;
+    private boolean verified = true;
 
     public Word (Meaning meaning, Language language, String text){
         this.meaning = meaning;
