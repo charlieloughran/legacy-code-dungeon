@@ -10,6 +10,7 @@ import jakarta.persistence.Table;
 import jdk.jfr.Category;
 import lombok.Data;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 // this model refers to teh meanings table which items in the
@@ -21,6 +22,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
+@NoArgsConstructor
 @Table(name = "MEANINGS")
 public class Meaning {
     @Id
@@ -31,9 +33,7 @@ public class Meaning {
     @JoinColumn(name = "category_id")
     private Category category;
 
-    public Meaning(){
 
-    }
     public Meaning(Category category){
         this.category = category;
     }

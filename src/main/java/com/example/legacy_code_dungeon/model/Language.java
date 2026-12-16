@@ -7,12 +7,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Data
 @Entity
 @Setter
 @Getter
+@NoArgsConstructor
 @Table(name = "LANGUAGES")
 public class Language {
     @Id
@@ -22,8 +24,6 @@ public class Language {
     private String code;
     private String name;
 
-    public Language() {
-    }
 
     public Language(String code, String name) {
         this.code = code;
