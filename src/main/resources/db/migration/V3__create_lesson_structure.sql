@@ -14,4 +14,4 @@ CREATE TABLE attempts (
     lesson_id BIGINT NOT NULL REFERENCES lessons(id),
     xp_earned INTEGER NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT now()
-);
+);""
