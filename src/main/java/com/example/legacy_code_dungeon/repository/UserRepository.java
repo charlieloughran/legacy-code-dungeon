@@ -1,4 +1,8 @@
 package com.example.legacy_code_dungeon.repository;
 
-public class UserRepository {
+import com.example.legacy_code_dungeon.model.User;
+import org.springframework.data.repository.CrudRepository;
+
+public interface UserRepository extends CrudRepository<User, Long> {
+
 }
