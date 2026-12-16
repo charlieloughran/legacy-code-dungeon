@@ -35,7 +35,7 @@ public class UsersController{
     @GetMapping("/dashboard/index")
     public ModelAndView dashboard(){
         User currentUser = currentUserService.getCurrentUser();
-        ModelAndView dashboard = new ModelAndView("/dashboard/index");
+        ModelAndView dashboard = new ModelAndView("dashboard/index");
         dashboard.addObject("username", currentUser.getUsername());
         dashboard.addObject("currentxp",currentUser.getXp());
         return dashboard;

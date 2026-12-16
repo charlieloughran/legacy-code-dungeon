@@ -9,6 +9,8 @@ import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class CurrentUserService {
 
@@ -46,10 +48,12 @@ public class CurrentUserService {
 
     // function to return the User row of user table of the current user
     public User getCurrentUser() {
-        return userRepository.findUserByEmail(getCurrentEmail())
-                .orElseThrow(() -> new IllegalStateException("User not found"));
+        Optional<User> user = userRepository.findUserByEmail(getCurrentEmail());
+        if (user.isEmpty()) {
+            return null;
+        }
+        return user.get();
     }
-
 
     // function to save user to database after checking that user doesn't exist in database already
     public User getOrCreateCurrentUser() {
