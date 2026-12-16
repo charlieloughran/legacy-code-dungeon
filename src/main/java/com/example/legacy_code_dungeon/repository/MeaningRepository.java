@@ -8,5 +8,5 @@ import org.springframework.data.repository.CrudRepository;
 import java.util.List;
 
 public interface MeaningRepository extends CrudRepository<Meaning, Long> {
-    List<Meaning> FindByCategory(Category category);
+    List<Meaning> findByCategory(Category category);
 }
