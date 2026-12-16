@@ -1,0 +1,73 @@
+package com.example.legacy_code_dungeon.service;
+
+import com.example.legacy_code_dungeon.model.Attempt;
+import com.example.legacy_code_dungeon.model.Lesson;
+import com.example.legacy_code_dungeon.model.User;
+import com.example.legacy_code_dungeon.repository.AttemptRepository;
+import com.example.legacy_code_dungeon.repository.LessonRepository;
+import com.example.legacy_code_dungeon.repository.UserRepository;
+import org.assertj.core.api.Assert;
+import org.junit.jupiter.api.*;
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class AttemptServiceTest {
+
+    @Autowired
+    AttemptRepository attemptRepository;
+
+    @Autowired
+    UserRepository userRepository;
+
+    @Autowired
+    LessonRepository lessonRepository;
+
+    private User testUser;
+    private Attempt testAttempt;
+    private Lesson exampleLesson;
+
+
+    @BeforeEach
+    public void setup(){
+
+        testUser = new User("test");
+        exampleLesson = new Lesson();
+
+    }
+
+    @AfterEach
+    public void tearDown(){
+
+        attemptRepository.deleteAll();
+        userRepository.deleteAll();
+        lessonRepository.deleteAll();
+
+    }
+
+
+    @Test
+    // Saves a row in attempts an adds XpEarned to users in one transaction
+    public void attemptRecordedToUser(){
+        // XP learned in that lesson
+        Integer xpEarned = 50;
+
+        // User's Initial XP
+        Integer initialXP = testUser.getXp();
+
+
+        // Saving the user's attempt results
+        Attempt savedAttempt = AttemptService.recordAttempt(testUser.getId(), exampleLesson.getId(), xpEarned);
+
+
+        // Finding the user affected
+        User updatedUser = userRepository.findById(testUser.getId()).orElseThrow();
+
+
+        Assertions.assertNotNull(savedAttempt.getId());
+        Assertions.assertEquals(testUser.getId, savedAttempt.getUserId());
+        Assertions.assertEquals(exampleLesson.getId(), savedAttempt.getLessonId());
+        Assertions.assertEquals(xpEarned, savedAttempt.getXpEarned());
+        Assertions.assertEquals(initialXP + xpEarned, updatedUser.getXp());
+
+    }
+
+}
