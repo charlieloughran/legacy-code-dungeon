@@ -18,7 +18,7 @@ public class Language {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    // code is the code of the language "en" - english or "fr" french for example.
     private String code;
     private String name;
 
