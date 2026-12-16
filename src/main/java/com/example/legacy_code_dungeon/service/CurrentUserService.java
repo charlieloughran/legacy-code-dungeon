@@ -62,7 +62,7 @@ public class CurrentUserService {
         // String image_url = "https://media.istockphoto.com/id/2151669184/vector/vector-flat-illustration-in-grayscale-avatar-user-profile-person-icon-gender-neutral.jpg?s=1024x1024&w=is&k=20&c=KUoqqjDVM0CK523SpBQJCY3gRI4tuRSuejDphVaDUIQ=";
         return userRepository.findUserByEmail(getCurrentEmail())
                 .orElseGet(() -> {
-                    User user = new User(username);
+                    User user = new User(username, email);
                     user.setName(username);
                     user.setXp(0);
                     user.setEnabled(true);
