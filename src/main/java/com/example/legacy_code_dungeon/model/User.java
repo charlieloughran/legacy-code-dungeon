@@ -17,34 +17,32 @@ import static java.lang.Boolean.TRUE;
 @Setter
 @Getter
 @Table(name = "USERS")
-    public class User {
-        @Id
-        @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Long id;
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-        private String username;
-        private String email;
-        private boolean enabled;
-        private String bio;
-        private int xp;
-
-
+    private String username;
+    private String email;
+    private boolean enabled;
+    private String bio;
+    private int xp;
 
 
 
-        public User() {
-            this.enabled = TRUE;
-        }
-
-    public void setName(String name) {
+    public User() {
+        this.enabled = TRUE;
     }
 
-        public User(String username) {
-            this.username = username;
-                    }
+public void setName(String name) {
+}
 
-
-
-
+public User(String username) {
+        this.username = username;
     }
+
+
+
+
+}
 

@@ -9,7 +9,11 @@ import com.example.legacy_code_dungeon.repository.UserRepository;
 import org.assertj.core.api.Assert;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
+@SpringBootTest
+@ActiveProfiles("test")
 public class AttemptServiceTest {
 
     @Autowired
@@ -30,7 +34,10 @@ public class AttemptServiceTest {
     public void setup(){
 
         testUser = new User("test");
+        userRepository.save(testUser);
+
         exampleLesson = new Lesson();
+        lessonRepository.save(exampleLesson);
 
     }
 
@@ -63,8 +70,8 @@ public class AttemptServiceTest {
 
 
         Assertions.assertNotNull(savedAttempt.getId());
-        Assertions.assertEquals(testUser.getId, savedAttempt.getUserId());
-        Assertions.assertEquals(exampleLesson.getId(), savedAttempt.getLessonId());
+        Assertions.assertEquals(testUser.getId(), savedAttempt.getUser().getId());
+        Assertions.assertEquals(exampleLesson.getId(), savedAttempt.getLesson().getId());
         Assertions.assertEquals(xpEarned, savedAttempt.getXpEarned());
         Assertions.assertEquals(initialXP + xpEarned, updatedUser.getXp());
 
