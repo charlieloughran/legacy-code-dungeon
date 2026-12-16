@@ -6,5 +6,5 @@ import org.springframework.data.repository.CrudRepository;
 import java.util.List;
 
 public interface MtpQuestionRepository extends CrudRepository<MtpQuestion, Long> {
-    List <MtpQuestion> findByGameId(Long, gameId);
+    List <MtpQuestion> findByGameId(Long gameId);
 }
