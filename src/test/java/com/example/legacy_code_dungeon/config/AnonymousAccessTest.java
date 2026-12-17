@@ -50,7 +50,7 @@ public class AnonymousAccessTest {
 
     @Test
     void anonymousUserIsSentToZitadelToSignIn() throws Exception {
-        mockMvc.perform(get("/"))
+        mockMvc.perform(get("/dashboard"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/oauth2/authorization/zitadel"));
     }

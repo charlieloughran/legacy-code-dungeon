@@ -9,4 +9,9 @@ import java.util.Optional;
 public interface UserRepository extends CrudRepository<User, Long> {
     public Optional<User> findUserByEmail(String Email);
 
+    List<User> findByNameContainingIgnoreCaseOrUsernameContainingIgnoreCase(String name, String username);
+
+    User getReferenceById(Long requesterId);
+
+    Optional<User> findUserByUsername(String currentUsername);
 }

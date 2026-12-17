@@ -27,7 +27,7 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/css/**").permitAll()
+                        .requestMatchers("/css/**", "/js/**", "/", "/assets/", "/error").permitAll()
                         .anyRequest().authenticated())
                 // After every login, go via /users/after-login, which creates
                 // a User row for this person if one doesn't already exist.
