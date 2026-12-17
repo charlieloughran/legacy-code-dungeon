@@ -44,8 +44,6 @@ public class CurrentUserService {
     }
 
 
-
-
     // function to return the User row of user table of the current user
     public User getCurrentUser() {
         Optional<User> user = userRepository.findUserByEmail(getCurrentEmail());
