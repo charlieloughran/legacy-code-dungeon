@@ -1,6 +1,7 @@
 package com.example.legacy_code_dungeon.model;
 
 
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,18 +22,25 @@ import static java.lang.Boolean.TRUE;
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         private Long id;
 
-        private String username;
-        private String email;
-        private boolean enabled;
-        private String bio;
-        private int xp;
+    private String username;
+    private String email;
+    private boolean enabled;
+    private String bio;
+    private int xp;
 
 
         public User() {
             this.enabled = TRUE;
         }
-}
+
+
+        public User(String username) {
+            this.username = username;
+            this.email = email;
+                    }
 
 
 
+
+    }
 

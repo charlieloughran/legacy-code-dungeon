@@ -25,7 +25,6 @@ public class Attempt {
     @JoinColumn(name="user_id", nullable = false)
     private User user;
 
-
     @ManyToOne
     @JoinColumn(name="lesson_id", nullable = false)
     private Lesson lesson;
@@ -38,4 +37,9 @@ public class Attempt {
     private LocalDateTime createdAt;
 
 
+    public Attempt(User user, Lesson lesson, int xpEarned){
+        this.user = user;
+        this.lesson = lesson;
+        this.xpEarned = xpEarned;
+    }
 }

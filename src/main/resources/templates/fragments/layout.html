@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(pageTitle, activePage, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' — Öbèhi'">Öbèhi — Learn French Your Way</title>
+    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+</head>
+<body>
+<header>
+    <div
+            th:text="${currentUser != null ? currentUser.username + ' - ' + currentUser.xp + ' XP' : 'Guest - 0 XP'}">
+        Player - 0 XP
+    </div>
+
+    <nav class="nav-bar">
+        <a th:href="@{/dashboard}" th:classappend="${activePage == 'dashboard'} ? 'active'">Dashboard</a>
+        <a th:href="@{/explore}" th:classappend="${activePage == 'explore'} ? 'active'">Explore</a>
+        <a th:href="@{/lessons}" th:classappend="${activePage == 'lessons'} ? 'active'">Lessons</a>
+        <a th:href="@{/profile}" th:classappend="${activePage == 'profile'} ? 'active'">Profile</a>
+        <a th:href="@{/friends}" th:classappend="${activePage == 'friends'} ? 'active'">Friends</a>
+        <a th:href="@{/leaderboard}" th:classappend="${activePage == 'leaderboard'} ? 'active'">Leaderboard</a>
+    </nav>
+</header>
+
+
+<main class="page-content" th:insert="${content}">
+    <p>Placeholder content</p>
+</main>
+
+
+<footer>
+    <span>FOOTER PLEASE ADD MORE LATER </span>
+    <span>PLEASE FILL IN LATER </span>
+</footer>
+
+
+</body>
+</html>
