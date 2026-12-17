@@ -1,9 +1,8 @@
 package com.example.legacy_code_dungeon.service;
 
-import com.example.legacy_code_dungeon.model.Attempt;
-import com.example.legacy_code_dungeon.model.Lesson;
-import com.example.legacy_code_dungeon.model.User;
+import com.example.legacy_code_dungeon.model.*;
 import com.example.legacy_code_dungeon.repository.AttemptRepository;
+import com.example.legacy_code_dungeon.repository.CategoryRepository;
 import com.example.legacy_code_dungeon.repository.LessonRepository;
 import com.example.legacy_code_dungeon.repository.UserRepository;
 import org.assertj.core.api.Assert;
@@ -11,6 +10,8 @@ import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+
+import static com.example.legacy_code_dungeon.model.GameType.MULTI_CHOICE;
 
 @SpringBootTest
 @ActiveProfiles("test")
@@ -28,17 +29,21 @@ public class AttemptServiceTest {
     @Autowired
     LessonRepository lessonRepository;
 
+    @Autowired
+    CategoryRepository categoryRepository;
+
     private User testUser;
     private Lesson exampleLesson;
-
+    private Category category;
 
     @BeforeEach
     public void setup(){
+        Category category = categoryRepository.save(new Category("family"));
 
         testUser = new User("test", "testuser@gmail.com");
         userRepository.save(testUser);
 
-        exampleLesson = new Lesson("family","MULTI_CHOICE",1);
+        exampleLesson = new Lesson(category, GameType.MULTI_CHOICE,1);
         lessonRepository.save(exampleLesson);
 
     }
@@ -49,6 +54,8 @@ public class AttemptServiceTest {
         attemptRepository.deleteAll();
         userRepository.deleteAll();
         lessonRepository.deleteAll();
+        categoryRepository.deleteAll();
+
 
     }
 

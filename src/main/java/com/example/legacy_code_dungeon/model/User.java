@@ -15,10 +15,10 @@ import static java.lang.Boolean.TRUE;
 @Setter
 @Getter
 @Table(name = "USERS")
-public class User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    public class User {
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private Long id;
 
     private String username;
     private String email;
@@ -27,22 +27,18 @@ public class User {
     private int xp;
 
 
+        public User() {
+            this.enabled = TRUE;
+        }
 
-    public User() {
-        this.enabled = TRUE;
+
+        public User(String username, String email) {
+            this.username = username;
+            this.email = email;
+                    }
+
+
+
+
     }
-
-public void setName(String name) {
-}
-
-public User(String username, String email) {
-        this.username = username;
-        this.email = email;
-
-    }
-
-
-
-
-}
 
