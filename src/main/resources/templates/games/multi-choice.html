@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Multiple Choice', 'lessons', ~{::section})}">
+<section>
+    <h1>Multiple Choice</h1>
+
+    <form th:action="@{/lessons/{lessonId}/multi-choice(lessonId=${lessonId})}" method="post">
+        <div th:each="q, iterStat : ${questions}">
+
+            <p th:text="${q.questionText}"></p>
+
+            <div th:each="opt : ${q.options}">
+                <label>
+                    <input type="radio"
+                           th:name="'q_' + ${q.questionId}"
+                           th:value="${opt.id}"
+                           required />
+                    <span th:text="${opt.text}">pain</span>
+                </label>
+            </div>
+        </div>
+
+        <button type="submit">Submit answers</button>
+    </form>
+</section>
+</html>

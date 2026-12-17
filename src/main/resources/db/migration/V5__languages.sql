@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS languages;
+
+CREATE TABLE languages (
+    id   BIGSERIAL PRIMARY KEY,
+    code VARCHAR(5) NOT NULL UNIQUE,
+    name VARCHAR(50) NOT NULL
+);

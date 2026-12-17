@@ -11,22 +11,25 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-@Table(name="lessons")
+@Table(name="LESSONS")
 public class Lesson {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String category;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "game_type")
-    private String gameType;
+    private GameType gameType;
 
     private Integer difficulty;
 
 
-    public Lesson(String category, String gameType, Integer difficulty){
+    public Lesson(Category category, GameType gameType, Integer difficulty){
         this.category = category;
         this.gameType = gameType;
         this.difficulty = difficulty;
