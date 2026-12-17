@@ -20,7 +20,7 @@ public class LogoutButtonTest extends BaseFeatureTest {
     }
 
     @Test
-    void logOutFormSendsAVsrfToken(){
+    void logOutFormSendsACsrfToken(){
         assertThat(page.locator("form[action='/logout'] input[name='_csrf']")).hasCount(1);
     }
 }
