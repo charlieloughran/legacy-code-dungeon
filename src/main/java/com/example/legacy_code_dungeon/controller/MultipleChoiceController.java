@@ -28,7 +28,6 @@ import java.util.List;
 
             ModelAndView view = new ModelAndView("games/multi-choice");
             view.addObject("lessonId", lessonId);
-            view.addObject("toLanguageName", game.getToLanguage().getName());
             view.addObject("questions", questions);
             return view;
         }

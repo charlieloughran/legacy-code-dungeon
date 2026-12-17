@@ -6,11 +6,8 @@
 
     <form th:action="@{/lessons/{lessonId}/multi-choice(lessonId=${lessonId})}" method="post">
         <div th:each="q, iterStat : ${questions}">
-            <p>
-                <strong th:text="${iterStat.count} + '. '">1. </strong>
-                What is the word for <strong th:text="${q.promptWord}">bread</strong>
-                in <span th:text="${toLanguageName}">French</span>?
-            </p>
+
+            <p th:text="${q.questionText}"></p>
 
             <div th:each="opt : ${q.options}">
                 <label>
