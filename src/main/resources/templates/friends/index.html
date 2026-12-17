@@ -1,8 +1,49 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragments/layout :: layout('Friends', 'friends', ~{::section})}">
-<section>
-    <h1>Friends</h1>
+<!-- Box 1: Friends Overview -->
+<section class="card">
+    <div class="card-row">
+        <h1>Friends</h1>
+        <div class="actions">
+            <a th:href="@{/friends/requests}" class="btn btn-outline">Friend Requests</a>
+        </div>
+    </div>
+</section>
 
+<!-- Box 2: Outgoing Requests -->
+<section class="card">
+    <header>
+        <span>Outgoing Requests</span>
+        <span>Pending</span>
+    </header>
+    <ul th:if="${outgoingRequests != null and !outgoingRequests.isEmpty()}">
+        <li th:each="request : ${outgoingRequests}" th:id="'request-' + ${request.id}">
+            <span th:text="${request.friend.username}">Recipient Username</span>
+            <form th:action="@{/friends/{friendshipId}/cancel(friendshipId=${request.id})}" method="post" style="display: inline;">
+                <button type="submit" class="btn btn-outline">Cancel Request</button>
+            </form>
+        </li>
+    </ul>
+    <p th:if="${outgoingRequests == null or outgoingRequests.isEmpty()}">
+        No outgoing pending requests.
+    </p>
+</section>
+
+<!-- Box 3: Your Friends -->
+<section class="card">
+    <header>
+        <span>Your Friends</span>
+        <span>Squad</span>
+    </header>
+    <ul th:if="${friends != null and !friends.isEmpty()}">
+        <li th:each="friend : ${friends}" th:id="'friend-' + ${friend.id}">
+            <span th:text="${friend.username}">Friend Username</span>
+            <span class="xp-badge">⚡ <span th:text="${friend.xp}">0</span> XP</span>
+        </li>
+    </ul>
+    <p th:if="${friends == null or friends.isEmpty()}">
+        No friends yet.
+    </p>
 </section>
 </html>
