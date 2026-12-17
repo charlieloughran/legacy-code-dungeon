@@ -22,11 +22,11 @@ public class McQuestion {
     private MultipleChoice game;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "meaning_id")
-    private Meaning meaning;
+    @JoinColumn(name = "translation_id")
+    private translation translation;
 
-    public McQuestion(MultipleChoice game, Meaning meaning){
+    public McQuestion(MultipleChoice game, translation translation){
         this.game = game;
-        this.meaning = meaning;
+        this.translation = translation;
     }
 }

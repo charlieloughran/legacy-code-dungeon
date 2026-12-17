@@ -23,11 +23,11 @@ public class MtpQuestion {
     private MatchThePairs game;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "meaning_id")
-    private Meaning meaning;
+    @JoinColumn(name = "translation_id")
+    private translation translation;
 
-    public MtpQuestion(MatchThePairs game, Meaning meaning) {
+    public MtpQuestion(MatchThePairs game, translation translation) {
         this.game = game;
-        this.meaning = meaning;
+        this.translation = translation;
     }
 }

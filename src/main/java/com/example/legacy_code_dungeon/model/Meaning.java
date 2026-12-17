@@ -13,7 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-// this model refers to teh meanings table which items in the
+// this model refers to teh translations table which items in the
 // words table use as a join table so they can match each other.
 // this table also holds the category FK so the lesson and this table can ensure they refer to the same
 // category of words.
@@ -23,8 +23,8 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-@Table(name = "MEANINGS")
-public class Meaning {
+@Table(name = "translationS")
+public class translation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -34,7 +34,7 @@ public class Meaning {
     private Category category;
 
 
-    public Meaning(Category category){
+    public translation(Category category){
         this.category = category;
     }
 }

@@ -8,6 +8,6 @@ import java.util.List;
 import java.util.Optional;
 
 public interface WordRepository extends CrudRepository<Word, Long> {
-    Optional<Word> findByMeaningIdAndLanguageId(Long meaningId, Long languageId);
-    List<Word> findByMeaningId(Long meaningId);
+    Optional<Word> findBytranslationIdAndLanguageId(Long translationId, Long languageId);
+    List<Word> findBytranslationId(Long translationId);
 }

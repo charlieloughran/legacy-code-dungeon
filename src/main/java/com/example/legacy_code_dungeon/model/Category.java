@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 
-// this model holds the categories for the words that are referenced in the lesson, meaning that when a user is picking
+// this model holds the categories for the words that are referenced in the lesson, translation that when a user is picking
 // a lesson they can choose to pick the category family for example and this table will be referenced for the category
 // of words for a game. (eg. food or family)
 @Data

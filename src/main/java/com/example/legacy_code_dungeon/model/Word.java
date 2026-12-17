@@ -18,8 +18,8 @@ public class Word {
     private Long id;
 
     @ManyToOne
-    @JoinColumn (name = "meaning_id")
-    private Meaning meaning;
+    @JoinColumn (name = "translation_id")
+    private translation translation;
 
     @ManyToOne
     @JoinColumn (name = "language_id")
@@ -28,8 +28,8 @@ public class Word {
     private String text;
     private boolean verified = true;
 
-    public Word (Meaning meaning, Language language, String text){
-        this.meaning = meaning;
+    public Word (translation translation, Language language, String text){
+        this.translation = translation;
         this.language = language;
         this.text = text;
         this.verified = true;

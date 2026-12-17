@@ -2,7 +2,7 @@
 CREATE TABLE mtp_questions (
     id BIGSERIAL PRIMARY KEY,
     game_id BIGINT NOT NULL REFERENCES match_the_pairs(id),
-    meaning_id BIGINT NOT NULL REFERENCES meanings(id)
+    translation_id BIGINT NOT NULL REFERENCES translations(id)
 );
 
 CREATE TABLE pair_matches (
@@ -17,7 +17,7 @@ CREATE TABLE pair_matches (
 CREATE TABLE mc_questions (
     id BIGSERIAL PRIMARY KEY,
     game_id BIGINT NOT NULL REFERENCES multi_exercise(id),
-    meaning_id BIGINT NOT NULL REFERENCES meanings(id)
+    translation_id BIGINT NOT NULL REFERENCES translations(id)
 );
 
 CREATE TABLE mc_picks (

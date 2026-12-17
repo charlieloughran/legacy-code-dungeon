@@ -17,86 +17,86 @@ VALUES (
 );
 
 -- rice / riz
-INSERT INTO meanings (category_id)
+INSERT INTO translations (category_id)
 VALUES ((SELECT id FROM categories WHERE name = 'food'));
 
-INSERT INTO words (meaning_id, language_id, text)
+INSERT INTO words (translation_id, language_id, text)
 VALUES
-    (currval(pg_get_serial_sequence('meanings', 'id')),
+    (currval(pg_get_serial_sequence('translations', 'id')),
      (SELECT id FROM languages WHERE code = 'en'), 'rice'),
-    (currval(pg_get_serial_sequence('meanings', 'id')),
+    (currval(pg_get_serial_sequence('translations', 'id')),
      (SELECT id FROM languages WHERE code = 'fr'), 'riz');
 
-INSERT INTO mc_questions (game_id, meaning_id)
+INSERT INTO mc_questions (game_id, translation_id)
 VALUES (
     currval(pg_get_serial_sequence('multi_exercise', 'id')),
-    currval(pg_get_serial_sequence('meanings', 'id'))
+    currval(pg_get_serial_sequence('translations', 'id'))
 );
 
 -- carrot / carotte
-INSERT INTO meanings (category_id)
+INSERT INTO translations (category_id)
 VALUES ((SELECT id FROM categories WHERE name = 'food'));
 
-INSERT INTO words (meaning_id, language_id, text)
+INSERT INTO words (translation_id, language_id, text)
 VALUES
-    (currval(pg_get_serial_sequence('meanings', 'id')),
+    (currval(pg_get_serial_sequence('translations', 'id')),
      (SELECT id FROM languages WHERE code = 'en'), 'carrot'),
-    (currval(pg_get_serial_sequence('meanings', 'id')),
+    (currval(pg_get_serial_sequence('translations', 'id')),
      (SELECT id FROM languages WHERE code = 'fr'), 'carotte');
 
-INSERT INTO mc_questions (game_id, meaning_id)
+INSERT INTO mc_questions (game_id, translation_id)
 VALUES (
     currval(pg_get_serial_sequence('multi_exercise', 'id')),
-    currval(pg_get_serial_sequence('meanings', 'id'))
+    currval(pg_get_serial_sequence('translations', 'id'))
 );
 
 -- banana / banane
-INSERT INTO meanings (category_id)
+INSERT INTO translations (category_id)
 VALUES ((SELECT id FROM categories WHERE name = 'food'));
 
-INSERT INTO words (meaning_id, language_id, text)
+INSERT INTO words (translation_id, language_id, text)
 VALUES
-    (currval(pg_get_serial_sequence('meanings', 'id')),
+    (currval(pg_get_serial_sequence('translations', 'id')),
      (SELECT id FROM languages WHERE code = 'en'), 'banana'),
-    (currval(pg_get_serial_sequence('meanings', 'id')),
+    (currval(pg_get_serial_sequence('translations', 'id')),
      (SELECT id FROM languages WHERE code = 'fr'), 'banane');
 
-INSERT INTO mc_questions (game_id, meaning_id)
+INSERT INTO mc_questions (game_id, translation_id)
 VALUES (
     currval(pg_get_serial_sequence('multi_exercise', 'id')),
-    currval(pg_get_serial_sequence('meanings', 'id'))
+    currval(pg_get_serial_sequence('translations', 'id'))
 );
 
 -- soup / soupe
-INSERT INTO meanings (category_id)
+INSERT INTO translations (category_id)
 VALUES ((SELECT id FROM categories WHERE name = 'food'));
 
-INSERT INTO words (meaning_id, language_id, text)
+INSERT INTO words (translation_id, language_id, text)
 VALUES
-    (currval(pg_get_serial_sequence('meanings', 'id')),
+    (currval(pg_get_serial_sequence('translations', 'id')),
      (SELECT id FROM languages WHERE code = 'en'), 'soup'),
-    (currval(pg_get_serial_sequence('meanings', 'id')),
+    (currval(pg_get_serial_sequence('translations', 'id')),
      (SELECT id FROM languages WHERE code = 'fr'), 'soupe');
 
-INSERT INTO mc_questions (game_id, meaning_id)
+INSERT INTO mc_questions (game_id, translation_id)
 VALUES (
     currval(pg_get_serial_sequence('multi_exercise', 'id')),
-    currval(pg_get_serial_sequence('meanings', 'id'))
+    currval(pg_get_serial_sequence('translations', 'id'))
 );
 
 -- egg / œuf
-INSERT INTO meanings (category_id)
+INSERT INTO translations (category_id)
 VALUES ((SELECT id FROM categories WHERE name = 'food'));
 
-INSERT INTO words (meaning_id, language_id, text)
+INSERT INTO words (translation_id, language_id, text)
 VALUES
-    (currval(pg_get_serial_sequence('meanings', 'id')),
+    (currval(pg_get_serial_sequence('translations', 'id')),
      (SELECT id FROM languages WHERE code = 'en'), 'egg'),
-    (currval(pg_get_serial_sequence('meanings', 'id')),
+    (currval(pg_get_serial_sequence('translations', 'id')),
      (SELECT id FROM languages WHERE code = 'fr'), 'œuf');
 
-INSERT INTO mc_questions (game_id, meaning_id)
+INSERT INTO mc_questions (game_id, translation_id)
 VALUES (
     currval(pg_get_serial_sequence('multi_exercise', 'id')),
-    currval(pg_get_serial_sequence('meanings', 'id'))
+    currval(pg_get_serial_sequence('translations', 'id'))
 );
