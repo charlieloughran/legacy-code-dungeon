@@ -9,5 +9,4 @@ import java.util.Optional;
 public interface UserRepository extends CrudRepository<User, Long> {
     public Optional<User> findUserByEmail(String Email);
 
-    User getReferenceById(Long requesterId);
 }
