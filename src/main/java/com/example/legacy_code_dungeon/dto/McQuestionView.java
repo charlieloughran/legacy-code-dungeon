@@ -14,11 +14,13 @@ import java.util.Optional;
 public class McQuestionView {
     private final Long questionId;
     private final String promptWord;
+    private final String questionText;
     private final List<Word> options;
 
-    public McQuestionView(Long questionId, String promptWord, List<Word> options){
+    public McQuestionView(Long questionId, String promptWord, List<Word> options, String questionText){
         this.questionId = questionId;
         this.promptWord = promptWord;
         this.options = options;
+        this.questionText = questionText;
     }
 }

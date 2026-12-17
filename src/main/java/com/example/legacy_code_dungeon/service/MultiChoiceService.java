@@ -47,15 +47,19 @@ public class MultiChoiceService {
         // this returns a list of all the translations "bread - pain" pairs that match the category
         List<translation> alltranslations = translationRepository.findByCategory(category);
 
-        // collects the To and From languages from the game to determine, for example englisgh to french
+        // get the questions template and get language to
+        List<String> templates = shuffledPromptTemplates();
+        String targetLanguage = game.getToLanguage().getName();
+
+        // collects the To and From languages from the game to determine, for example english to french
         Long fromLangId = game.getFromLanguage().getId();
         Long toLangId = game.getToLanguage().getId();
 
         //create the 'view' which holds the data transfer objects to return in a list
         List<McQuestionView> views = new ArrayList<>();
 
-        //loop where we assign the correcttranslationId - the id of answer that we select as correct
-        // we then grab the words in the From and To Langauges.
+        //loop where we assign the correctTranslationId - the id of answer that we select as correct
+        // we then grab the words in the From and To LangUAges.
         for (McQuestion q : questions) {
             Long correcttranslationId = q.gettranslation().getId();
 
@@ -91,11 +95,25 @@ public class MultiChoiceService {
             }
 
             Collections.shuffle(options);
+
+            String questionText = templates.get(views.size() % templates.size()).formatted(promptWord.get().getText(), targetLanguage);
             // add the to the view DataTransferObject that holds QuestionId, the prompt to slot into a question
             // the list 'options' which hold the 4 option Word Objects.
-            views.add(new McQuestionView(q.getId(), promptWord.get().getText(), options));
+            views.add(new McQuestionView(q.getId(), promptWord.get().getText(), options, questionText));
         }
         //retrun the list of DTOs
         return views;
     }
+
+    private List<String> shuffledPromptTemplates() {
+        List<String> templates = new ArrayList<>(List.of(
+                "How do you say ‘%s’ in %s?",
+                "Translate ‘%s’ into %s.",
+                "What is the translation of ‘%s’ in %s?",
+                "Which word means ‘%s’ in %s?"
+        ));
+        Collections.shuffle(templates);
+        return templates;
+    }
+
 }
