@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<header th:fragment="gameHeader" class="game-header">
+    <a th:href="@{/lessons">Quit lesson</a>
+    <h1 th:text="${lesson.category}"Lesson</h1>
+
+    <div th:if="$totalQuestions != null}" class="game-progress">
+        <progress th:value="${questionNumber" th:max="${totalQuestions}"></progress>
+        <span th:text="|Question ${questNumber} of ${totalQuestions}|">Questions 1 of 10</span>
+    </div>
+</header>
+<body>
+
+</body>
+</html>
