@@ -23,7 +23,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-@Table(name = "translationS")
+@Table(name = "TRANSLATIONS")
 public class Translation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -34,7 +34,7 @@ public class Translation {
     private Category category;
 
 
-    public void translation(Category category){
+    public void Translation(Category category){
         this.category = category;
     }
 }

@@ -3,11 +3,11 @@ package com.example.legacy_code_dungeon.service;
 import com.example.legacy_code_dungeon.dto.McQuestionView;
 import com.example.legacy_code_dungeon.model.Category;
 import com.example.legacy_code_dungeon.model.McQuestion;
-import com.example.legacy_code_dungeon.model.translation;
+import com.example.legacy_code_dungeon.model.Translation;
 import com.example.legacy_code_dungeon.model.MultipleChoice;
 import com.example.legacy_code_dungeon.model.Word;
 import com.example.legacy_code_dungeon.repository.McQuestionRepository;
-import com.example.legacy_code_dungeon.repository.translationRepository;
+import com.example.legacy_code_dungeon.repository.TranslationRepository;
 import com.example.legacy_code_dungeon.repository.MultipleChoiceRepository;
 import com.example.legacy_code_dungeon.repository.WordRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,7 +26,7 @@ public class MultiChoiceService {
     @Autowired
     McQuestionRepository mcQuestionRepository;
     @Autowired
-    translationRepository translationRepository;
+    TranslationRepository translationRepository;
     @Autowired
     WordRepository wordRepository;
 
@@ -45,7 +45,7 @@ public class MultiChoiceService {
         Category category = game.getLesson().getCategory();
 
         // this returns a list of all the translations "bread - pain" pairs that match the category
-        List<translation> alltranslations = translationRepository.findByCategory(category);
+        List<Translation> alltranslations = translationRepository.findByCategory(category);
 
         // collects the To and From languages from the game to determine, for example englisgh to french
         Long fromLangId = game.getFromLanguage().getId();
@@ -57,10 +57,10 @@ public class MultiChoiceService {
         //loop where we assign the correcttranslationId - the id of answer that we select as correct
         // we then grab the words in the From and To Langauges.
         for (McQuestion q : questions) {
-            Long correcttranslationId = q.gettranslation().getId();
+            Long correcttranslationId = q.getTranslation().getId();
 
-            Optional<Word> promptWord = wordRepository.findBytranslationIdAndLanguageId(correcttranslationId, fromLangId);
-            Optional<Word> correctWord = wordRepository.findBytranslationIdAndLanguageId(correcttranslationId, toLangId);
+            Optional<Word> promptWord = wordRepository.findByTranslationIdAndLanguageId(correcttranslationId, fromLangId);
+            Optional<Word> correctWord = wordRepository.findByTranslationIdAndLanguageId(correcttranslationId, toLangId);
             if (promptWord.isEmpty() || correctWord.isEmpty()) {
                 continue;
             }
@@ -69,9 +69,9 @@ public class MultiChoiceService {
             options.add(correctWord.get());
 
             //establish redHerrings
-            List<translation> othertranslations = new ArrayList<>();
+            List<Translation> othertranslations = new ArrayList<>();
             // loop through the other Pairs that are incorrect and share the same translation established in alltranslations
-            for (translation m : alltranslations) {
+            for (Translation m : alltranslations) {
                 if (!m.getId().equals(correcttranslationId)) {
                     othertranslations.add(m);
                 }
@@ -80,11 +80,11 @@ public class MultiChoiceService {
 
             //loop through the list of othertranslations we created first a check to see it equals 4 with the answer we added
             // to the list already and if not we check its the right exit language then adds the word to the options List
-            for (translation wrong : othertranslations) {
+            for (Translation wrong : othertranslations) {
                 if (options.size() == 4) {
                     break;
                 }
-                Optional<Word> wrongWord = wordRepository.findBytranslationIdAndLanguageId(wrong.getId(), toLangId);
+                Optional<Word> wrongWord = wordRepository.findByTranslationIdAndLanguageId(wrong.getId(), toLangId);
                 if (!wrongWord.isEmpty()) {
                     options.add(wrongWord.get());
                 }

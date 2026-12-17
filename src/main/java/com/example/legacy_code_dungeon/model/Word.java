@@ -19,7 +19,7 @@ public class Word {
 
     @ManyToOne
     @JoinColumn (name = "translation_id")
-    private translation translation;
+    private Translation translation;
 
     @ManyToOne
     @JoinColumn (name = "language_id")
@@ -28,7 +28,7 @@ public class Word {
     private String text;
     private boolean verified = true;
 
-    public Word (translation translation, Language language, String text){
+    public Word (Translation translation, Language language, String text){
         this.translation = translation;
         this.language = language;
         this.text = text;

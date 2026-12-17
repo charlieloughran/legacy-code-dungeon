@@ -24,9 +24,9 @@ public class MtpQuestion {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "translation_id")
-    private translation translation;
+    private Translation translation;
 
-    public MtpQuestion(MatchThePairs game, translation translation) {
+    public MtpQuestion(MatchThePairs game, Translation translation) {
         this.game = game;
         this.translation = translation;
     }
