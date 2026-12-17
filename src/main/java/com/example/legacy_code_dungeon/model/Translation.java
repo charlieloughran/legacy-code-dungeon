@@ -34,7 +34,7 @@ public class Translation {
     private Category category;
 
 
-    public void Translation(Category category){
+    public Translation(Category category){
         this.category = category;
     }
 }
