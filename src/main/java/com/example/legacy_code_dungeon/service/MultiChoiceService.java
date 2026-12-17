@@ -45,7 +45,7 @@ public class MultiChoiceService {
         Category category = game.getLesson().getCategory();
 
         // this returns a list of all the translations "bread - pain" pairs that match the category
-        List<Translation> alltranslations = translationRepository.findByCategory(category);
+        List<Translation> allTranslations = translationRepository.findByCategory(category);
 
         // get the questions template and get language to
         List<String> templates = shuffledPromptTemplates();
@@ -61,10 +61,10 @@ public class MultiChoiceService {
         //loop where we assign the correctTranslationId - the id of answer that we select as correct
         // we then grab the words in the From and To LangUAges.
         for (McQuestion q : questions) {
-            Long correcttranslationId = q.getTranslation().getId();
+            Long correctTranslationId = q.getTranslation().getId();
 
-            Optional<Word> promptWord = wordRepository.findByTranslationIdAndLanguageId(correcttranslationId, fromLangId);
-            Optional<Word> correctWord = wordRepository.findByTranslationIdAndLanguageId(correcttranslationId, toLangId);
+            Optional<Word> promptWord = wordRepository.findByTranslationIdAndLanguageId(correctTranslationId, fromLangId);
+            Optional<Word> correctWord = wordRepository.findByTranslationIdAndLanguageId(correctTranslationId, toLangId);
             if (promptWord.isEmpty() || correctWord.isEmpty()) {
                 continue;
             }
@@ -73,18 +73,18 @@ public class MultiChoiceService {
             options.add(correctWord.get());
 
             //establish redHerrings
-            List<Translation> othertranslations = new ArrayList<>();
-            // loop through the other Pairs that are incorrect and share the same translation established in alltranslations
-            for (Translation m : alltranslations) {
-                if (!m.getId().equals(correcttranslationId)) {
-                    othertranslations.add(m);
+            List<Translation> otherTranslations = new ArrayList<>();
+            // loop through the other Pairs that are incorrect and share the same translation established in allTranslations
+            for (Translation m : allTranslations) {
+                if (!m.getId().equals(correctTranslationId)) {
+                    otherTranslations.add(m);
                 }
             }
-            Collections.shuffle(othertranslations);
+            Collections.shuffle(otherTranslations);
 
-            //loop through the list of othertranslations we created first a check to see it equals 4 with the answer we added
+            //loop through the list of otherTranslations we created first a check to see it equals 4 with the answer we added
             // to the list already and if not we check its the right exit language then adds the word to the options List
-            for (Translation wrong : othertranslations) {
+            for (Translation wrong : otherTranslations) {
                 if (options.size() == 4) {
                     break;
                 }
