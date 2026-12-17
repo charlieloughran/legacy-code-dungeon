@@ -12,4 +12,6 @@ public interface UserRepository extends CrudRepository<User, Long> {
     List<User> findByNameContainingIgnoreCaseOrUsernameContainingIgnoreCase(String name, String username);
 
     User getReferenceById(Long requesterId);
+
+    Optional<User> findUserByUsername(String currentUsername);
 }
