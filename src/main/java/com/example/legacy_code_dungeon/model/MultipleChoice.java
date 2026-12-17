@@ -13,7 +13,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @Table(name="multi_exercise")
-public class MultiExercise {
+public class MultipleChoice {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -21,6 +21,7 @@ public class MultiExercise {
     @ManyToOne(optional = false)
     @JoinColumn(name = "lesson_id",nullable = false)
     private Lesson lesson;
+
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "from_language_id",nullable = false)
@@ -30,7 +31,7 @@ public class MultiExercise {
     @JoinColumn(name = "to_language_id",nullable = false)
     private Language toLanguage;
 
-    public MultiExercise(Lesson lesson, Language fromLanguage, Language toLanguage){
+    public MultipleChoice(Lesson lesson, Language fromLanguage, Language toLanguage){
         this.lesson = lesson;
         this.fromLanguage = fromLanguage;
         this.toLanguage = toLanguage;

@@ -19,13 +19,13 @@ public class McQuestion {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "game_id")
-    private MultiExercise game;
+    private MultipleChoice game;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "meaning_id")
     private Meaning meaning;
 
-    public McQuestion(MultiExercise game, Meaning meaning){
+    public McQuestion(MultipleChoice game, Meaning meaning){
         this.game = game;
         this.meaning = meaning;
     }

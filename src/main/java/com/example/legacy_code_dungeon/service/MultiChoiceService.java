@@ -1,0 +1,101 @@
+package com.example.legacy_code_dungeon.service;
+
+import com.example.legacy_code_dungeon.dto.McQuestionView;
+import com.example.legacy_code_dungeon.model.Category;
+import com.example.legacy_code_dungeon.model.McQuestion;
+import com.example.legacy_code_dungeon.model.Meaning;
+import com.example.legacy_code_dungeon.model.MultipleChoice;
+import com.example.legacy_code_dungeon.model.Word;
+import com.example.legacy_code_dungeon.repository.McQuestionRepository;
+import com.example.legacy_code_dungeon.repository.MeaningRepository;
+import com.example.legacy_code_dungeon.repository.MultipleChoiceRepository;
+import com.example.legacy_code_dungeon.repository.WordRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class MultiChoiceService {
+
+    @Autowired
+    MultipleChoiceRepository multipleChoiceRepository;
+    @Autowired
+    McQuestionRepository mcQuestionRepository;
+    @Autowired
+    MeaningRepository meaningRepository;
+    @Autowired
+    WordRepository wordRepository;
+
+    public MultipleChoice findGameByLessonId(Long lessonId) {
+        Optional<MultipleChoice> game = multipleChoiceRepository.findByLessonId(lessonId);
+        if (game.isEmpty()) {
+            return null;
+        }
+        return game.get();
+    }
+
+    public List<McQuestionView> loadQuestions(MultipleChoice game) {
+        //grabs a list of questions byt the game id
+        List<McQuestion> questions = mcQuestionRepository.findByGameId(game.getId());
+
+        Category category = game.getLesson().getCategory();
+
+        // this returns a list of all the meanings "bread - pain" pairs that match the category
+        List<Meaning> allMeanings = meaningRepository.findByCategory(category);
+
+        // collects the To and From languages from the game to determine, for example englisgh to french
+        Long fromLangId = game.getFromLanguage().getId();
+        Long toLangId = game.getToLanguage().getId();
+
+        //create the 'view' which holds the data transfer objects to return in a list
+        List<McQuestionView> views = new ArrayList<>();
+
+        //loop where we assign the correctMeaningId - the id of answer that we select as correct
+        // we then grab the words in the From and To Langauges.
+        for (McQuestion q : questions) {
+            Long correctMeaningId = q.getMeaning().getId();
+
+            Optional<Word> promptWord = wordRepository.findByMeaningIdAndLanguageId(correctMeaningId, fromLangId);
+            Optional<Word> correctWord = wordRepository.findByMeaningIdAndLanguageId(correctMeaningId, toLangId);
+            if (promptWord.isEmpty() || correctWord.isEmpty()) {
+                continue;
+            }
+            // options holds the Answer and teh 3 red herrings
+            List<Word> options = new ArrayList<>();
+            options.add(correctWord.get());
+
+            //establish redHerrings
+            List<Meaning> otherMeanings = new ArrayList<>();
+            // loop through the other Pairs that are incorrect and share the same meaning established in allMeanings
+            for (Meaning m : allMeanings) {
+                if (!m.getId().equals(correctMeaningId)) {
+                    otherMeanings.add(m);
+                }
+            }
+            Collections.shuffle(otherMeanings);
+
+            //loop through the list of othermeanings we created first a check to see it equals 4 with the answer we added
+            // to the list already and if not we check its the right exit language then adds the word to the options List
+            for (Meaning wrong : otherMeanings) {
+                if (options.size() == 4) {
+                    break;
+                }
+                Optional<Word> wrongWord = wordRepository.findByMeaningIdAndLanguageId(wrong.getId(), toLangId);
+                if (!wrongWord.isEmpty()) {
+                    options.add(wrongWord.get());
+                }
+            }
+
+            Collections.shuffle(options);
+            // add the to the view DataTransferObject that holds QuestionId, the prompt to slot into a question
+            // the list 'options' which hold the 4 option Word Objects.
+            views.add(new McQuestionView(q.getId(), promptWord.get().getText(), options));
+        }
+        //retrun the list of DTOs
+        return views;
+    }
+}
