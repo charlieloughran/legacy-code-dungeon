@@ -5,10 +5,12 @@ import com.example.legacy_code_dungeon.repository.UserRepository;
 import com.example.legacy_code_dungeon.service.CurrentUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.util.Optional;
 
+@ControllerAdvice
 public class GlobalController {
 
     @Autowired
