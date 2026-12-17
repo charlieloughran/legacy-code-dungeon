@@ -21,6 +21,9 @@
         <a th:href="@{/profile}" th:classappend="${activePage == 'profile'} ? 'active'">Profile</a>
         <a th:href="@{/friends}" th:classappend="${activePage == 'friends'} ? 'active'">Friends</a>
         <a th:href="@{/leaderboard}" th:classappend="${activePage == 'leaderboard'} ? 'active'">Leaderboard</a>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-outline">Log out</button>
+        </form>
     </nav>
 </header>
 
