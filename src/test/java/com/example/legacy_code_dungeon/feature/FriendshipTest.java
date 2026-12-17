@@ -40,7 +40,6 @@ public class FriendshipTest extends BaseFeatureTest {
                 .orElseGet(User::new);
         currentUser.setEmail(TestSecurityConfiguration.TEST_USER_EMAIL);
         currentUser.setUsername("daneshzaman");
-        currentUser.setName("Danesh Zaman");
         currentUser.setXp(120);
         currentUser.setEnabled(true);
         userRepository.save(currentUser);
@@ -48,7 +47,6 @@ public class FriendshipTest extends BaseFeatureTest {
         testUser1 = new User();
         testUser1.setEmail("testuser1@example.com");
         testUser1.setUsername("testuser1");
-        testUser1.setName("Test User 1");
         testUser1.setXp(250);
         testUser1.setEnabled(true);
         userRepository.save(testUser1);
@@ -56,7 +54,6 @@ public class FriendshipTest extends BaseFeatureTest {
         testUser2 = new User();
         testUser2.setEmail("testuser2@example.com");
         testUser2.setUsername("testuser2");
-        testUser2.setName("Test User 2");
         testUser2.setXp(180);
         testUser2.setEnabled(true);
         userRepository.save(testUser2);
@@ -64,7 +61,6 @@ public class FriendshipTest extends BaseFeatureTest {
         testUser3 = new User();
         testUser3.setEmail("testuser3@example.com");
         testUser3.setUsername("testuser3");
-        testUser3.setName("Test User 3");
         testUser3.setXp(300);
         testUser3.setEnabled(true);
         userRepository.save(testUser3);
