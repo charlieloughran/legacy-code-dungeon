@@ -66,6 +66,9 @@ public class PageController {
         showUserProfile.addObject("currentXp", xp);
         showUserProfile.addObject("currentLevel", level);
         showUserProfile.addObject("xpToNextLevel", xpToNextLevel);
+        // Completed lessons, newest first
+        List<Attempt> attempts = attemptRepository.findByUserIdOrderByCreatedAtDesc(currentUser.getId());
+        showUserProfile.addObject("attempts", attempts);
 
         return showUserProfile;
     }
