@@ -9,8 +9,11 @@ import java.util.List;
 @Service
 public class LeaderboardService {
 
-    @Autowired
-    FriendshipService friendshipService;
+    private final FriendshipService friendshipService;
+
+    public LeaderboardService(FriendshipService friendshipService) {
+        this.friendshipService = friendshipService;
+    
 
     public List<LeaderboardEntry> getFriendsLeaderboard(User currentUser) {
         List<User> allLearners = new ArrayList<>();
