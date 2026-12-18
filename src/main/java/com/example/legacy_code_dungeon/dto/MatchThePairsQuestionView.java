@@ -8,13 +8,12 @@ import java.util.List;
 @Getter
 public class MatchThePairsQuestionView {
     private Long questionId;
-    private String promptWord;
-    private List<Word> options;
+    private String Word;
 
-    public MatchThePairsQuestionView(Long questionId, String promptWord, List<Word> options){
+
+    public MatchThePairsQuestionView(Long questionId, String Word){
         this.questionId = questionId;
-        this.promptWord = promptWord;
-        this.options = options;
+        this.Word = Word;
 
     }
 }
