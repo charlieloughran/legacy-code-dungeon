@@ -52,11 +52,6 @@ public class PageController {
         return showUserProfile;
     }
 
-    @GetMapping("/friends")
-    public ModelAndView friends() {
-        return new ModelAndView("friends/index");
-    }
-
     @GetMapping("/leaderboard")
     public ModelAndView leaderboard() {
         return new ModelAndView("leaderboard/index") ;
