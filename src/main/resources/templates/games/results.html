@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Results', 'lessons', ~{::section})}">
+<section class="results">
+    <h1>Lesson complete</h1>
+    <p id="lesson-name" th:text="${lesson.displayName}">Food · Multiple choice</p>
+
+    <div class="card">
+        <div class="card-row">
+            <span>Score</span>
+            <strong id="score" th:text="${correctCount} + ' / ' + ${totalCount}">7 / 10</strong>
+        </div>
+        <div class="card-row">
+            <span>XP earned</span>
+            <strong id="xp-earned" th:text="'+' + ${xpEarned} + ' XP'">+70 XP</strong>
+        </div>
+        <div class="card-row">
+            <span>Total XP</span>
+            <strong id="total-xp" th:text="${totalXp} + ' XP · Level ' + ${level}">250 XP · Level 3</strong>
+        </div>
+    </div>
+
+    <h2>Your answers</h2>
+    <ol th:if="${!answers.isEmpty()}" class="answer-list">
+        <li th:each="answer, stat : ${answers}" th:id="'answer-' + ${stat.count}"
+            th:class="${answer.correct} ? 'answer right' : 'answer wrong'">
+            <span class="prompt" th:text="${answer.prompt}">bread</span>
+            <span class="chosen" th:text="${answer.chosen}">pain</span>
+            <span class="mark" th:text="${answer.correct} ? 'Right' : 'Wrong'">Right</span>
+            <span th:if="${!answer.correct}" class="correct-answer"
+                  th:text="'Answer: ' + ${answer.correctAnswer}">Answer: pain</span>
+        </li>
+    </ol>
+    <p th:if="${answers.isEmpty()}" id="no-answers">No answers were saved for this lesson.</p>
+
+    <div class="actions">
+        <a th:href="@{/explore}" id="back-to-explore" class="btn btn-outline">Back to Explore</a>
+        <a th:if="${lesson.playPath != null}" th:href="@{${lesson.playPath}}"
+           id="play-again" class="btn btn-primary">Play again</a>
+    </div>
+</section>
+</html>
