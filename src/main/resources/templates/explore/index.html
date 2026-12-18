@@ -3,6 +3,16 @@
       th:replace="~{fragments/layout :: layout('Explore', 'explore', ~{::section})}">
 <section>
     <h1>Explore</h1>
-    <p>Placeholder page.</p>
+    <p>Pick a topic to see its lessons.</p>
+
+    <ul th:if="${!categories.isEmpty()}" class="category-list">
+        <li th:each="category : ${categories}" th:id="'category-' + ${category.id}">
+            <a th:href="@{/lessons(category=${category.id})}"
+               th:text="${#strings.capitalize(category.name)}">Food</a>
+        </li>
+    </ul>
+    <p th:if="${categories.isEmpty()}" id="no-categories">No topics yet. Check back soon.</p>
+
+    <a th:href="@{/lessons}" class="btn btn-outline">See all lessons</a>
 </section>
 </html>

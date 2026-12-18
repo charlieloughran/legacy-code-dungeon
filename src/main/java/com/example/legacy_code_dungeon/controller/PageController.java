@@ -1,19 +1,37 @@
 package com.example.legacy_code_dungeon.controller;
 
+import com.example.legacy_code_dungeon.model.Attempt;
+import com.example.legacy_code_dungeon.model.Category;
 import com.example.legacy_code_dungeon.model.User;
+import com.example.legacy_code_dungeon.repository.AttemptRepository;
+import com.example.legacy_code_dungeon.repository.CategoryRepository;
+import com.example.legacy_code_dungeon.repository.LessonRepository;
 import com.example.legacy_code_dungeon.service.CurrentUserService;
 import com.example.legacy_code_dungeon.service.LevelCalculator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
+
+import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class PageController {
 
     @Autowired
     CurrentUserService currentUserService;
+
+    @Autowired
+    AttemptRepository attemptRepository;
+
+    @Autowired
+    CategoryRepository categoryRepository;
+
+    @Autowired
+    LessonRepository lessonRepository;
 
 
     @GetMapping("/")
@@ -28,12 +46,29 @@ public class PageController {
 
     @GetMapping("/explore")
     public ModelAndView explore() {
-        return new ModelAndView("explore/index");
+        ModelAndView view = new ModelAndView("explore/index");
+        view.addObject("categories", categoryRepository.findAllByOrderByNameAsc());
+        return view;
     }
 
+    // /lessons lists every lesson; /lessons?category=3 lists one category's lessons
     @GetMapping("/lessons")
-    public ModelAndView lessons() {
-        return new ModelAndView("lessons/index");
+    public ModelAndView lessons(@RequestParam(name = "category", required = false) Long categoryId) {
+        ModelAndView view = new ModelAndView("lessons/index");
+
+        if (categoryId == null) {
+            view.addObject("lessons", lessonRepository.findAllByOrderByIdAsc());
+            return view;
+        }
+
+        Optional<Category> category = categoryRepository.findById(categoryId);
+        if (category.isEmpty()) {
+            return new ModelAndView("redirect:/lessons");
+        }
+
+        view.addObject("category", category.get());
+        view.addObject("lessons", lessonRepository.findByCategoryIdOrderByIdAsc(categoryId));
+        return view;
     }
 
     @GetMapping("/profile")
