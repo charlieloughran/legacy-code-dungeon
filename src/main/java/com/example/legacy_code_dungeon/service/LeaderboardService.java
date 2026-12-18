@@ -12,7 +12,7 @@ public class LeaderboardService {
     private final FriendshipService friendshipService;
 
     public LeaderboardService(FriendshipService friendshipService) {
-        this.friendshipService = friendshipService;
+        this.friendshipService = friendshipService;}
     
 
     public List<LeaderboardEntry> getFriendsLeaderboard(User currentUser) {
