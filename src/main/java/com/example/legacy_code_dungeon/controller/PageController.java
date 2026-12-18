@@ -51,9 +51,4 @@ public class PageController {
 
         return showUserProfile;
     }
-
-    @GetMapping("/leaderboard")
-    public ModelAndView leaderboard() {
-        return new ModelAndView("leaderboard/index") ;
-    }
 }
