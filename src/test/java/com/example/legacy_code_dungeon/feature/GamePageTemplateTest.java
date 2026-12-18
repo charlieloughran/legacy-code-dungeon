@@ -1,6 +1,8 @@
 package com.example.legacy_code_dungeon.feature;
 
 import com.example.legacy_code_dungeon.BaseFeatureTest;
+import com.example.legacy_code_dungeon.model.Category;
+import com.example.legacy_code_dungeon.model.GameType;
 import com.example.legacy_code_dungeon.model.Lesson;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
@@ -18,7 +20,7 @@ public class GamePageTemplateTest extends BaseFeatureTest{
     static class ExampleGameController{
         @GetMapping("/test/game-with-questions")
         String withQuestions(Model model){
-            model.addAttribute("lesson", new Lesson("Greetings", "TYPING", 1));
+            model.addAttribute("lesson", new Lesson(new Category("Greetings"), GameType.TYPING,1));
             model.addAttribute("questionNumber", 3);
             model.addAttribute("totalQuestions", 10);
             return "games/template";
@@ -26,7 +28,7 @@ public class GamePageTemplateTest extends BaseFeatureTest{
 
         @GetMapping("/test/game-without-questions")
         String withoutQuestions(Model model){
-            model.addAttribute("lesson", new Lesson("Greetings", "MATCH_THE_PAIRS", 1));
+            model.addAttribute("lesson", new Lesson(new Category("Greetings"), GameType.MATCH_THE_PAIRS,1));
             return "games/template";
         }
     }
