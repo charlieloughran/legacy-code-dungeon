@@ -41,7 +41,19 @@ public class PageController {
 
     @GetMapping("/dashboard")
     public ModelAndView dashboard() {
-        return new ModelAndView("dashboard/index");
+        ModelAndView view = new ModelAndView("dashboard/index");
+        User currentUser = currentUserService.getCurrentUser();
+        if (currentUser == null) {
+            return view;
+        }
+
+        view.addObject("username", currentUser.getUsername());
+        view.addObject("currentxp", currentUser.getXp());
+
+        // "Continue progress" links to the lesson from their most recent attempt, if they've played
+        List<Attempt> attempts = attemptRepository.findByUserIdOrderByCreatedAtDesc(currentUser.getId());
+        view.addObject("lastLesson", attempts.isEmpty() ? null : attempts.get(0).getLesson());
+        return view;
     }
 
     @GetMapping("/explore")
