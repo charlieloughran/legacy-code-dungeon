@@ -46,12 +46,29 @@ public class PageController {
 
     @GetMapping("/explore")
     public ModelAndView explore() {
-        return new ModelAndView("explore/index");
+        ModelAndView view = new ModelAndView("explore/index");
+        view.addObject("categories", categoryRepository.findAllByOrderByNameAsc());
+        return view;
     }
 
+    // /lessons lists every lesson; /lessons?category=3 lists one category's lessons
     @GetMapping("/lessons")
-    public ModelAndView lessons() {
-        return new ModelAndView("lessons/index");
+    public ModelAndView lessons(@RequestParam(name = "category", required = false) Long categoryId) {
+        ModelAndView view = new ModelAndView("lessons/index");
+
+        if (categoryId == null) {
+            view.addObject("lessons", lessonRepository.findAllByOrderByIdAsc());
+            return view;
+        }
+
+        Optional<Category> category = categoryRepository.findById(categoryId);
+        if (category.isEmpty()) {
+            return new ModelAndView("redirect:/lessons");
+        }
+
+        view.addObject("category", category.get());
+        view.addObject("lessons", lessonRepository.findByCategoryIdOrderByIdAsc(categoryId));
+        return view;
     }
 
     @GetMapping("/profile")
