@@ -9,6 +9,7 @@
             <a th:href="@{/friends/requests}" class="btn btn-outline">Friend Requests</a>
         </div>
     </div>
+    <div th:replace="~{fragments/search-bar :: searchBar('/friends/search', 'Search by name', '')}"></div>
 </section>
 
 <!-- Box 2: Outgoing Requests -->
