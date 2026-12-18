@@ -34,4 +34,35 @@ public class Lesson {
         this.gameType = gameType;
         this.difficulty = difficulty;
     }
+
+    // Lessons don't have their own name, so show the category and the game, e.g. "Food · Multiple choice"
+    public String getDisplayName() {
+        String categoryName = (category == null || category.getName() == null || category.getName().isEmpty())
+                ? "Lesson"
+                : Character.toUpperCase(category.getName().charAt(0)) + category.getName().substring(1);
+        return categoryName + " · " + getGameTypeLabel();
+    }
+
+    public String getGameTypeLabel() {
+        if (gameType == null) {
+            return "";
+        }
+        return switch (gameType) {
+            case MULTI_CHOICE -> "Multiple choice";
+            case MATCH_THE_PAIRS -> "Match the pairs";
+            case TYPING -> "Typing";
+        };
+    }
+
+    // Where the Start and Play again buttons send people. Null for games that can't be played yet.
+    public String getPlayPath() {
+        if (gameType == null || id == null) {
+            return null;
+        }
+        return switch (gameType) {
+            case MULTI_CHOICE -> "/lessons/" + id + "/multi-choice";
+            case MATCH_THE_PAIRS -> "/lessons/" + id + "/match-the-pairs";
+            case TYPING -> null;
+        };
+    }
 }

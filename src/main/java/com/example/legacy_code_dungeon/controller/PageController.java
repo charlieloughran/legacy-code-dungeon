@@ -1,19 +1,37 @@
 package com.example.legacy_code_dungeon.controller;
 
+import com.example.legacy_code_dungeon.model.Attempt;
+import com.example.legacy_code_dungeon.model.Category;
 import com.example.legacy_code_dungeon.model.User;
+import com.example.legacy_code_dungeon.repository.AttemptRepository;
+import com.example.legacy_code_dungeon.repository.CategoryRepository;
+import com.example.legacy_code_dungeon.repository.LessonRepository;
 import com.example.legacy_code_dungeon.service.CurrentUserService;
 import com.example.legacy_code_dungeon.service.LevelCalculator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
+
+import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class PageController {
 
     @Autowired
     CurrentUserService currentUserService;
+
+    @Autowired
+    AttemptRepository attemptRepository;
+
+    @Autowired
+    CategoryRepository categoryRepository;
+
+    @Autowired
+    LessonRepository lessonRepository;
 
 
     @GetMapping("/")
