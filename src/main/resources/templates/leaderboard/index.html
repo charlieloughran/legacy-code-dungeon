@@ -1,8 +1,38 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragments/layout :: layout('Leaderboard', 'leaderboard', ~{::section})}">
-<section>
-    <h1>Leaderboard</h1>
-    <p>Placeholder page.</p>
+<section class="page-section">
+    <header class="page-header">
+        <div>
+            <h1>Friends Leaderboard</h1>
+        </div>
+    </header>
+
+    <div class="card">
+        <table class="leaderboard-table" th:if="${entries != null and !#lists.isEmpty(entries)}">
+            <thead>
+            <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Name</th>
+                <th scope="col">XP</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="entry : ${entries}"
+                th:classappend="${entry.isCurrentUser} ? 'is-current-user' : ''">
+                <td th:text="${entry.rank}">1</td>
+                <td>
+                    <span th:text="${entry.username}">username</span>
+                    <span th:if="${entry.isCurrentUser}" class="badge">(You)</span>
+                </td>
+                <td th:text="${entry.xp} + ' XP'">0 XP</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${entries == null or #lists.size(entries) <= 1}">
+            No friends found. Add friends to compare XP!
+        </p>
+    </div>
 </section>
 </html>
