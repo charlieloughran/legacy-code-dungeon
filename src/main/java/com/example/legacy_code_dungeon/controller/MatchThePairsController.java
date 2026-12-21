@@ -58,7 +58,7 @@ public class MatchThePairsController {
                                    @RequestParam Long leftWordId,
                                    HttpSession session) {
         session.setAttribute("mtpSelectedLeftId", leftWordId);
-        return new ModelAndView("redirect:/lessons/" + lessonId + "/match-pairs");
+        return new ModelAndView("redirect:/lessons/" + lessonId + "/match-the-pairs");
     }
 
     @PostMapping("/lessons/{lessonId}/match-the-pairs/select-right")
@@ -74,6 +74,6 @@ public class MatchThePairsController {
             session.setAttribute("mtpSelectedLeftId", null);
         }
 
-        return new ModelAndView("redirect:/lessons/" + lessonId + "/match-pairs");
+        return new ModelAndView("redirect:/lessons/" + lessonId + "/match-the-pairs");
     }
 }
