@@ -33,4 +33,21 @@
                 <p>XP Needed: <strong th:text="${xpToNextLevel}">100</strong></p>
             </div>
         </section>
+
+        <!-- Card 5: Completed lessons -->
+        <section class="card" id="completed-lessons">
+            <header>
+                <span>Completed lessons</span>
+            </header>
+            <ul th:if="${!attempts.isEmpty()}">
+                <li th:each="attempt : ${attempts}" th:id="'attempt-' + ${attempt.id}" class="completed-lesson">
+                    <span class="lesson-name" th:text="${attempt.lesson.displayName}">Food · Multiple choice</span>
+                    <span class="xp-badge" th:text="'+' + ${attempt.xpEarned} + ' XP'">+30 XP</span>
+                    <span class="lesson-date" th:text="${#temporals.format(attempt.createdAt, 'd MMM yyyy')}">18 Dec 2026</span>
+                </li>
+            </ul>
+            <p th:if="${attempts.isEmpty()}" id="no-completed-lessons">
+                No lessons completed yet. Pick one from <a th:href="@{/explore}">Explore</a> to get started.
+            </p>
+        </section>
 </html>

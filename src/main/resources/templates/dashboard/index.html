@@ -3,47 +3,37 @@
       th:replace="~{fragments/layout :: layout('Dashboard', 'dashboard', ~{::section})}">
 
 <!-- Box 1: User & Current XP -->
-<section class="card">
+<section class="card" id="learner-profile">
     <header>
         <span>Learner Profile</span>
         <span>your progress</span>
     </header>
     <div class="card-row">
         <h1 th:text="${username}">UserName</h1>
-        <span class="xp-badge">⚡ <span th:text="${currentxp}">0</span>XP</span>
+        <span class="xp-badge">⚡ <span id="current-xp" th:text="${currentxp}">0</span> XP</span>
     </div>
 </section>
 
 <!-- Box 2: Continue Progress -->
-<section class="card">
+<section class="card" id="continue-progress">
     <header>
         <span>Continue Progress</span>
-        <span th:text="${progressPercent} ?: '60%'">60%</span>
     </header>
-    <progress value="60" max="100">60%</progress>
-    <div class="actions">
-        <a href="#start" class="btn btn-primary">Resume Lesson</a>
-        <a href="#method" class="btn btn-outline">Explore curriculum</a>
+    <div th:if="${lastLesson != null}">
+        <p>Last played: <strong id="last-lesson" th:text="${lastLesson.displayName}">Food · Multiple choice</strong></p>
+        <div class="actions">
+            <a th:if="${lastLesson.playPath != null}" th:href="@{${lastLesson.playPath}}"
+               id="resume-lesson" class="btn btn-primary">Resume lesson</a>
+            <a th:href="@{/explore}" class="btn btn-outline">Explore lessons</a>
+        </div>
+    </div>
+    <div th:if="${lastLesson == null}">
+        <p id="not-played-yet">You haven't played a lesson yet.</p>
+        <div class="actions">
+            <a th:href="@{/explore}" id="start-exploring" class="btn btn-primary">Explore lessons</a>
+        </div>
     </div>
 </section>
 
-<!-- Box 3: Areas for Improvement -->
-<section class="card">
-    <header>
-        <span>Areas for Improvement</span>
-        <span>Action Plan</span>
-    </header>
-    <ul>
-        <li>
-            <span>Redo Hobbies</span>
-            <a href="#redo-hobbies" class="btn btn-outline">Practice</a>
-        </li>
-        <li>
-            <span>Redo Family</span>
-            <a href="#redo-family" class="btn btn-outline">Practice</a>
-        </li>
-    </ul>
-</section>
+<!-- "Areas for improvement" will come back here once the mastery score exists -->
 </html>
-
-

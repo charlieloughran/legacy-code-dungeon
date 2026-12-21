@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Find Friends', 'friends', ~{::section})}">
+
+<section class="card">
+    <div class="card-row">
+        <h1>Find friends</h1>
+        <div class="actions">
+            <a th:href="@{/friends}" class="btn btn-outline">Back to Friends</a>
+        </div>
+    </div>
+    <div th:replace="~{fragments/search-bar :: searchBar('/friends/search', 'Search by name', ${query})}"></div>
+</section>
+
+<section class="card" th:if="${!query.isEmpty()}">
+    <header>
+        <span th:text="'Results for “' + ${query} + '”'">Results</span>
+    </header>
+    <ul th:if="${!results.isEmpty()}" id="search-results">
+        <li th:each="user : ${results}" th:id="'result-' + ${user.id}" class="search-result">
+            <span class="result-name" th:text="${user.username}">Username</span>
+            <span class="xp-badge">⚡ <span th:text="${user.xp}">0</span> XP</span>
+            <form th:if="${!connectedIds.contains(user.id)}" th:action="@{/friends/request}" method="post"
+                  style="display: inline;">
+                <input type="hidden" name="addresseeId" th:value="${user.id}">
+                <button type="submit" class="btn btn-outline">Add friend</button>
+            </form>
+            <span th:if="${connectedIds.contains(user.id)}" class="already-connected">Already friends or requested</span>
+        </li>
+    </ul>
+    <p th:if="${results.isEmpty()}" id="no-results">
+        No one matches that name. Check the spelling or try part of their name.
+    </p>
+</section>
+</html>
