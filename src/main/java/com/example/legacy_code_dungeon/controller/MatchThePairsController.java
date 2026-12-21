@@ -25,13 +25,13 @@ public class MatchThePairsController {
             return new ModelAndView("redirect:/lessons");
         }
         List<MtpQuestion> questions = matchThePairsService.pickQuestions(game);
-        List<Word> leftwords = matchThePairsService.loadLeftWords(game,questions);
+        List<Word> leftWords = matchThePairsService.loadLeftWords(game,questions);
         List<Word> rightWords = matchThePairsService.loadRightWords(game, questions);
 
         ModelAndView view = new ModelAndView("games/match-pairs");
         view.addObject("lessonId", lessonId);
         view.addObject("lesson", game.getLesson());
-        view.addObject("leftWords", leftwords);
+        view.addObject("leftWords", leftWords);
         view.addObject("rightWords", rightWords);
         return view;
 
