@@ -1,8 +1,7 @@
 package com.example.legacy_code_dungeon.controller;
 
-import com.example.legacy_code_dungeon.model.MatchThePairs;
-import com.example.legacy_code_dungeon.model.MtpQuestion;
-import com.example.legacy_code_dungeon.model.Word;
+import com.example.legacy_code_dungeon.model.*;
+import com.example.legacy_code_dungeon.service.CurrentUserService;
 import com.example.legacy_code_dungeon.service.MatchThePairsService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +21,8 @@ public class MatchThePairsController {
 
     @Autowired
     MatchThePairsService matchThePairsService;
+    @Autowired
+    CurrentUserService currentUserService;
 
     @GetMapping("/lessons/{lessonId}/match-the-pairs")
     public ModelAndView showGame(@PathVariable Long lessonId, HttpSession session) {
@@ -36,6 +37,7 @@ public class MatchThePairsController {
             List<Word> leftWords = matchThePairsService.loadLeftWords(game, questions);
             List<Word> rightWords = matchThePairsService.loadRightWords(game, questions);
 
+            session.setAttribute("mtpQuestions",questions);
             session.setAttribute("mtpLessonId", lessonId);
             session.setAttribute("mtpLeftWords", leftWords);
             session.setAttribute("mtpRightWords", rightWords);
@@ -75,5 +77,33 @@ public class MatchThePairsController {
         }
 
         return new ModelAndView("redirect:/lessons/" + lessonId + "/match-the-pairs");
+    }
+
+    @PostMapping("/lessons/{lessonId}/match-the-pairs/submit")
+    @SuppressWarnings("unchecked")
+    public ModelAndView submit(@PathVariable Long lessonId, HttpSession session) {
+        User currentUser = currentUserService.getCurrentUser();
+        List<MtpQuestion> questions = (List<MtpQuestion>) session.getAttribute("mtpQuestions");
+        List<Word> leftWords = (List<Word>) session.getAttribute("mtpLeftWords");
+        List<Word> rightWords = (List<Word>) session.getAttribute("mtpRightWords");
+        Map<Long, Long> pairs = (Map<Long, Long>) session.getAttribute("mtpPairs");
+
+        if (currentUser == null || questions == null || leftWords == null
+                || rightWords == null || pairs == null) {
+            return new ModelAndView("redirect:/lessons");
+        }
+
+        Attempt attempt = matchThePairsService.gradeAndSave(
+                currentUser.getId(), lessonId, questions, leftWords, rightWords, pairs);
+
+        // Clear the session so "Play again" deals a fresh round
+        session.removeAttribute("mtpLessonId");
+        session.removeAttribute("mtpQuestions");
+        session.removeAttribute("mtpLeftWords");
+        session.removeAttribute("mtpRightWords");
+        session.removeAttribute("mtpSelectedLeftId");
+        session.removeAttribute("mtpPairs");
+
+        return new ModelAndView("redirect:/attempts/" + attempt.getId() + "/results");
     }
 }

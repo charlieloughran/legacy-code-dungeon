@@ -2,19 +2,15 @@ package com.example.legacy_code_dungeon.service;
 
 
 
-import com.example.legacy_code_dungeon.model.MatchThePairs;
-import com.example.legacy_code_dungeon.model.MtpQuestion;
-import com.example.legacy_code_dungeon.model.Word;
+import com.example.legacy_code_dungeon.model.*;
 import com.example.legacy_code_dungeon.repository.MatchThePairsRepository;
 import com.example.legacy_code_dungeon.repository.MtpQuestionRepository;
+import com.example.legacy_code_dungeon.repository.PairMatchRepository;
 import com.example.legacy_code_dungeon.repository.WordRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class MatchThePairsService {
@@ -25,6 +21,10 @@ public class MatchThePairsService {
     MtpQuestionRepository mtpQuestionRepository;
     @Autowired
     WordRepository wordRepository;
+    @Autowired
+    AttemptService attemptService;
+    @Autowired
+    PairMatchRepository pairMatchRepository;
 
     public MatchThePairs findGameByLessonId(Long lessonId) {
         Optional<MatchThePairs> game = matchThePairsRepository.findByLessonId(lessonId);
@@ -88,5 +88,51 @@ public class MatchThePairsService {
 
         Collections.shuffle(rightWords);
         return rightWords;
+    }
+
+    // grade and Save the attempt with resutls
+    public Attempt gradeAndSave(Long userId, Long lessonId,
+                                List<MtpQuestion> questions,
+                                List<Word> leftWords,
+                                List<Word> rightWords,
+                                Map<Long, Long> pairs) {
+
+        Map<Long, Word> rightById = new HashMap<>();
+        for (Word word : rightWords) {
+            rightById.put(word.getId(), word);
+        }
+
+        Map<Long, MtpQuestion> questionByTranslationId = new HashMap<>();
+        for (MtpQuestion q : questions) {
+            questionByTranslationId.put(q.getTranslation().getId(), q);
+        }
+
+        // Count correct pairs so we know how much XP to record on the Attempt
+        int correctCount = 0;
+        for (Word leftWord : leftWords) {
+            Long rightWordId = pairs.get(leftWord.getId());
+            Word rightWord = rightById.get(rightWordId);
+            if (rightWord != null
+                    && leftWord.getTranslation().getId().equals(rightWord.getTranslation().getId())) {
+                correctCount++;
+            }
+        }
+
+        int xpEarned = correctCount * 10;
+        Attempt attempt = attemptService.recordAttempt(userId, lessonId, xpEarned);
+
+        // Save one PairMatch row per pair (linked to the saved Attempt)
+        for (Word leftWord : leftWords) {
+            Long rightWordId = pairs.get(leftWord.getId());
+            Word rightWord = rightById.get(rightWordId);
+            MtpQuestion question = questionByTranslationId.get(leftWord.getTranslation().getId());
+
+            if (rightWord != null && question != null) {
+                boolean correct = leftWord.getTranslation().getId().equals(rightWord.getTranslation().getId());
+                pairMatchRepository.save(new PairMatch(attempt, question, rightWord, correct));
+            }
+        }
+
+        return attempt;
     }
 }
