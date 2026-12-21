@@ -1,6 +1,5 @@
 package com.example.legacy_code_dungeon.service;
 
-import com.example.legacy_code_dungeon.dto.McQuestionView;
 import com.example.legacy_code_dungeon.model.Category;
 import com.example.legacy_code_dungeon.model.McQuestion;
 import com.example.legacy_code_dungeon.model.Translation;

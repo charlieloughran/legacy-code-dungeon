@@ -1,7 +1,7 @@
 package com.example.legacy_code_dungeon.service;
 
 
-import com.example.legacy_code_dungeon.dto.MatchThePairsQuestionView;
+
 import com.example.legacy_code_dungeon.model.MatchThePairs;
 import com.example.legacy_code_dungeon.model.MtpQuestion;
 import com.example.legacy_code_dungeon.model.MultipleChoice;
@@ -57,15 +57,15 @@ public class MatchThePairsService {
 
 
     // load left words - this returns the list of left words in the from Language id.
-    public List<MatchThePairsQuestionView> loadLeftWords(MatchThePairs game, List<MtpQuestion> questions) {
+    public List<Word> loadLeftWords(MatchThePairs game, List<MtpQuestion> questions) {
         Long fromLangId = game.getFromLanguage().getId();
-        List<MatchThePairsQuestionView> leftWords = new ArrayList<>();
+        List<Word> leftWords = new ArrayList<>();
 
         for (MtpQuestion q : questions) {
             Optional<Word> word = wordRepository.findByTranslationIdAndLanguageId(
                     q.getTranslation().getId(), fromLangId);
             if (!word.isEmpty()) {
-                leftWords.add(new MatchThePairsQuestionView(q.getId(), word.get().getText()));
+                leftWords.add(word.get());
             }
         }
 
