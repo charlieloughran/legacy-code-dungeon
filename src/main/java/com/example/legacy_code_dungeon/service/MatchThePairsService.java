@@ -4,6 +4,7 @@ package com.example.legacy_code_dungeon.service;
 import com.example.legacy_code_dungeon.dto.MatchThePairsQuestionView;
 import com.example.legacy_code_dungeon.model.MatchThePairs;
 import com.example.legacy_code_dungeon.model.MtpQuestion;
+import com.example.legacy_code_dungeon.model.MultipleChoice;
 import com.example.legacy_code_dungeon.model.Word;
 import com.example.legacy_code_dungeon.repository.MatchThePairsRepository;
 import com.example.legacy_code_dungeon.repository.MtpQuestionRepository;
@@ -25,6 +26,14 @@ public class MatchThePairsService {
     MtpQuestionRepository mtpQuestionRepository;
     @Autowired
     WordRepository wordRepository;
+
+    public MatchThePairs findGameByLessonId(Long lessonId) {
+        Optional<MatchThePairs> game = matchThePairsRepository.findByLessonId(lessonId);
+        if (game.isEmpty()) {
+            return null;
+        }
+        return game.get();
+    }
 
     public List<MtpQuestion> pickQuestions(MatchThePairs game) {
         // list of all questions with that game id
