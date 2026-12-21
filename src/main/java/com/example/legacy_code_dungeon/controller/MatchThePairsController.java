@@ -23,7 +23,7 @@ public class MatchThePairsController {
     @Autowired
     MatchThePairsService matchThePairsService;
 
-    @GetMapping("/lessons/{lessonId}/match-pairs")
+    @GetMapping("/lessons/{lessonId}/match-the-pairs")
     public ModelAndView showGame(@PathVariable Long lessonId, HttpSession session) {
         MatchThePairs game = matchThePairsService.findGameByLessonId(lessonId);
         if (game == null) {
@@ -53,7 +53,7 @@ public class MatchThePairsController {
         return view;
     }
 
-    @PostMapping("/lessons/{lessonId}/match-pairs/select-left")
+    @PostMapping("/lessons/{lessonId}/match-the-pairs/select-left")
     public ModelAndView selectLeft(@PathVariable Long lessonId,
                                    @RequestParam Long leftWordId,
                                    HttpSession session) {
@@ -61,7 +61,7 @@ public class MatchThePairsController {
         return new ModelAndView("redirect:/lessons/" + lessonId + "/match-pairs");
     }
 
-    @PostMapping("/lessons/{lessonId}/match-pairs/select-right")
+    @PostMapping("/lessons/{lessonId}/match-the-pairs/select-right")
     @SuppressWarnings("unchecked")
     public ModelAndView selectRight(@PathVariable Long lessonId,
                                     @RequestParam Long rightWordId,

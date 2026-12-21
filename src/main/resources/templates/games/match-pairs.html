@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Match the Pairs', 'lessons', ~{::section})}">
+<section class="game">
+    <header th:replace="~{fragments/game :: gameHeader}"></header>
+
+    <div class="game-area">
+        <p class="text-muted" th:text="|Paired ${pairs.size()} of ${leftWords.size()}|">Paired 0 of 4</p>
+
+        <div class="card pair-board">
+            <div class="pair-column">
+                <form th:each="word : ${leftWords}"
+                      th:action="@{/lessons/{lessonId}/match-the-pairs/select-left(lessonId=${lessonId})}"
+                      method="post">
+                    <input type="hidden" name="leftWordId" th:value="${word.id}" />
+                    <button type="submit"
+                            class="btn btn-outline pair-tile"
+                            th:classappend="${selectedLeftId != null and selectedLeftId == word.id} ? ' selected' : (${pairs.containsKey(word.id)} ? ' matched' : '')"
+                            th:disabled="${pairs.containsKey(word.id)}"
+                            th:text="${word.text}">bread</button>
+                </form>
+            </div>
+
+            <div class="pair-column">
+                <form th:each="word : ${rightWords}"
+                      th:action="@{/lessons/{lessonId}/match-the-pairs/select-right(lessonId=${lessonId})}"
+                      method="post">
+                    <input type="hidden" name="rightWordId" th:value="${word.id}" />
+                    <button type="submit"
+                            class="btn btn-outline pair-tile"
+                            th:classappend="${pairs.containsValue(word.id)} ? ' matched' : ''"
+                            th:disabled="${selectedLeftId == null or pairs.containsValue(word.id)}"
+                            th:text="${word.text}">pain</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="actions">
+            <form th:action="@{/lessons/{lessonId}/match-the-pairs/submit(lessonId=${lessonId})}" method="post">
+                <button type="submit" class="btn btn-primary"
+                        th:disabled="${pairs.size() < leftWords.size()}">Submit pairs</button>
+            </form>
+        </div>
+    </div>
+</section>
+</html>
