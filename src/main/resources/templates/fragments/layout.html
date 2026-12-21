@@ -5,14 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${pageTitle} + ' — Öbèhi'">Öbèhi — Learn French Your Way</title>
-    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
 <header>
-    <div
-            th:text="${currentUser != null ? currentUser.username + ' - ' + currentUser.xp + ' XP' : 'Guest - 0 XP'}">
-        Player - 0 XP
+    <div class="user-status" th:if="${currentUser != null}">
+        <span class="user-name" th:text="${currentUser.username}">Player</span> ·
+        <span class="user-xp" th:text="${currentUser.xp} + ' XP'">0 XP</span> ·
+        <span class="user-level" th:text="'Level ' + ${currentLevel}">Level 1</span>
     </div>
+    <div class="user-status" th:if="${currentUser == null}">Guest</div>
 
     <nav class="nav-bar">
         <a th:href="@{/dashboard}" th:classappend="${activePage == 'dashboard'} ? 'active'">Dashboard</a>
@@ -34,8 +36,7 @@
 
 
 <footer>
-    <span>FOOTER PLEASE ADD MORE LATER </span>
-    <span>PLEASE FILL IN LATER </span>
+    <span>Öbèhi · Learn French your way</span>
 </footer>
 
 

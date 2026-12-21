@@ -2,7 +2,21 @@
 <html xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragments/layout :: layout('Lessons', 'lessons', ~{::section})}">
 <section>
-    <h1>Lessons</h1>
-    <p>Placeholder page.</p>
+    <h1 th:text="${category != null} ? ${#strings.capitalize(category.name)} + ' lessons' : 'All lessons'">Lessons</h1>
+    <a th:href="@{/explore}">Back to topics</a>
+
+    <ul th:if="${!lessons.isEmpty()}" class="lesson-list">
+        <li th:each="lesson : ${lessons}" th:id="'lesson-' + ${lesson.id}" class="card">
+            <div class="card-row">
+                <span class="lesson-name" th:text="${lesson.displayName}">Food · Multiple choice</span>
+                <span class="lesson-difficulty" th:text="'Difficulty ' + ${lesson.difficulty}">Difficulty 1</span>
+            </div>
+            <div class="actions">
+                <a th:if="${lesson.playPath != null}" th:href="@{${lesson.playPath}}" class="btn btn-primary">Start</a>
+                <span th:if="${lesson.playPath == null}">Coming soon</span>
+            </div>
+        </li>
+    </ul>
+    <p th:if="${lessons.isEmpty()}" id="no-lessons">No lessons here yet.</p>
 </section>
 </html>

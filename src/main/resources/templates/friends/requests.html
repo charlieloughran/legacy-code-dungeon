@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Friend Requests', 'friends', ~{::section})}">
+
+<!-- Box 1: Requests Header -->
+<section class="card">
+    <div class="card-row">
+        <h1>Friend Requests</h1>
+        <div class="actions">
+            <a th:href="@{/friends}" class="btn btn-outline">Back to Friends</a>
+        </div>
+    </div>
+</section>
+
+<!-- Box 2: Incoming Requests -->
+<section class="card">
+    <header>
+        <span>Incoming Requests</span>
+        <span>Action Needed</span>
+    </header>
+    <ul th:if="${incomingRequests != null and !incomingRequests.isEmpty()}">
+        <li th:each="request : ${incomingRequests}" th:id="'incoming-' + ${request.id}">
+            <span th:text="${request.user.username}">Requester Username</span>
+            <div class="actions">
+                <form th:action="@{/friends/{friendshipId}/confirm(friendshipId=${request.id})}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-primary">Confirm</button>
+                </form>
+                <form th:action="@{/friends/{friendshipId}/deny(friendshipId=${request.id})}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-outline">Deny</button>
+                </form>
+            </div>
+        </li>
+    </ul>
+    <p th:if="${incomingRequests == null or incomingRequests.isEmpty()}">
+        No incoming pending requests.
+    </p>
+</section>
+
+</html>
