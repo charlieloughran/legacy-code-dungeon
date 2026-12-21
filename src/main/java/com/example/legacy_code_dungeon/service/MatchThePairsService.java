@@ -4,7 +4,6 @@ package com.example.legacy_code_dungeon.service;
 
 import com.example.legacy_code_dungeon.model.MatchThePairs;
 import com.example.legacy_code_dungeon.model.MtpQuestion;
-import com.example.legacy_code_dungeon.model.MultipleChoice;
 import com.example.legacy_code_dungeon.model.Word;
 import com.example.legacy_code_dungeon.repository.MatchThePairsRepository;
 import com.example.legacy_code_dungeon.repository.MtpQuestionRepository;
@@ -42,10 +41,10 @@ public class MatchThePairsService {
 
 
         // loop that iterates over All Questions List and then populates 'picked' with 4 questions
-        int NumOfPairs = 4;
+        int numOfPairs = 4;
         List<MtpQuestion> picked = new ArrayList<>();
         for (MtpQuestion q : allQuestions) {
-            if (picked.size() == NumOfPairs) {
+            if (picked.size() == numOfPairs) {
                 break;
             }
             picked.add(q);
