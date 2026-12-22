@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
-import java.util.List;
+import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 
 @Controller
@@ -30,13 +30,21 @@ import java.util.Map;
         MultiChoiceAnswerService multiChoiceAnswerService;
 
         @GetMapping("/lessons/{lessonId}/multi-choice")
-        public ModelAndView showGame(@PathVariable Long lessonId) {
+        public ModelAndView showGame(@PathVariable Long lessonId, HttpSession session) {
             MultipleChoice game = multiChoiceService.findGameByLessonId(lessonId);
             if (game == null) {
                 return new ModelAndView("redirect:/lessons");
             }
 
-            List<McQuestionView> questions = multiChoiceService.loadQuestions(game);
+            Long userId = currentUserService.getCurrentUser().getId();
+            String quizKey = "quiz:" + userId + ":" + lessonId;
+
+            Object questions = session.getAttribute(quizKey);
+
+            if (questions == null) {
+                questions = multiChoiceService.loadQuestions(game);
+                session.setAttribute(quizKey, questions);
+            }
 
             ModelAndView view = new ModelAndView("games/multi-choice");
             view.addObject("lessonId", lessonId);
@@ -45,11 +53,15 @@ import java.util.Map;
         }
 
         @PostMapping("/lessons/{lessonId}/multi-choice")
-        public RedirectView createAnswer(@PathVariable Long lessonId, @RequestParam Map<String, String> submittedAnswers){
+        public RedirectView createAnswer(
+                @PathVariable Long lessonId, @RequestParam Map<String, String> submittedAnswers, HttpSession session){
+
             User currentUser = currentUserService.getCurrentUser();
 
             Attempt attempt = multiChoiceAnswerService.completeQuiz(
                     currentUser.getId(), lessonId, submittedAnswers);
+
+            session.removeAttribute("quiz:" + currentUser.getId() + ":" + lessonId);
 
             return new RedirectView("/attempts/" + attempt.getId() + "/results");
         }
