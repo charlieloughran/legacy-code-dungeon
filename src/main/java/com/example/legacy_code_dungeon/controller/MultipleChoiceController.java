@@ -4,7 +4,6 @@ import com.example.legacy_code_dungeon.dto.McQuestionView;
 import com.example.legacy_code_dungeon.model.Attempt;
 import com.example.legacy_code_dungeon.model.MultipleChoice;
 import com.example.legacy_code_dungeon.model.User;
-import com.example.legacy_code_dungeon.service.AttemptService;
 import com.example.legacy_code_dungeon.service.CurrentUserService;
 import com.example.legacy_code_dungeon.service.MultiChoiceAnswerService;
 import com.example.legacy_code_dungeon.service.MultiChoiceService;
@@ -15,7 +14,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.view.RedirectView;
 
 import java.util.List;
