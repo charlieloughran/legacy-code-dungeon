@@ -2,7 +2,6 @@ package com.example.legacy_code_dungeon.controller;
 
 import com.example.legacy_code_dungeon.dto.McQuestionView;
 import com.example.legacy_code_dungeon.model.Attempt;
-import com.example.legacy_code_dungeon.model.McPick;
 import com.example.legacy_code_dungeon.model.MultipleChoice;
 import com.example.legacy_code_dungeon.model.User;
 import com.example.legacy_code_dungeon.service.AttemptService;
@@ -51,9 +50,10 @@ import java.util.Map;
         public RedirectView createAnswer(@PathVariable Long lessonId, @RequestParam Map<String, String> submittedAnswers){
             User currentUser = currentUserService.getCurrentUser();
 
-            multiChoiceAnswerService.completeQuiz(currentUser.getId(), lessonId, submittedAnswers);
+            Attempt attempt = multiChoiceAnswerService.completeQuiz(
+                    currentUser.getId(), lessonId, submittedAnswers);
 
-            return new RedirectView("/lessons");
+            return new RedirectView("/attempts/" + attempt.getId() + "/results");
         }
     }
 
