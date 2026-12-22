@@ -661,9 +661,9 @@ form > div:has(> p + div label) {
 }
 
 .pair-tile.matched {
-    border-color: var(--color-success);
-    background: var(--color-success-subtle);
-    color: var(--color-success);
+    border-color: var(--color-border);
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
     opacity: 0.7;
     cursor: default;
 }
