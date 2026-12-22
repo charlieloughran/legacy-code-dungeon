@@ -39,7 +39,7 @@ public class MultiChoiceService {
     }
 
     public List<McQuestionView> loadQuestions(MultipleChoice game) {
-        //grabs a list of questions byt the game id
+        //establishes a list of questions by the game id
         List<McQuestion> questions = mcQuestionRepository.findByGameId(game.getId());
 
         Category category = game.getLesson().getCategory();

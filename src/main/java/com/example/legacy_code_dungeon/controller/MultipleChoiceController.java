@@ -9,29 +9,30 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.servlet.ModelAndView;
 
+
 import java.util.List;
 
-    @Controller
-    public class MultipleChoiceController {
+@Controller
+public class MultipleChoiceController {
 
-        @Autowired
-        MultiChoiceService multiChoiceService;
+    @Autowired
+    MultiChoiceService multiChoiceService;
 
-        @GetMapping("/lessons/{lessonId}/multi-choice")
-        public ModelAndView showGame(@PathVariable Long lessonId) {
-            MultipleChoice game = multiChoiceService.findGameByLessonId(lessonId);
-            if (game == null) {
-                return new ModelAndView("redirect:/lessons");
-            }
-
-            List<McQuestionView> questions = multiChoiceService.loadQuestions(game);
-
-            ModelAndView view = new ModelAndView("games/multi-choice");
-            view.addObject("lessonId", lessonId);
-            view.addObject("questions", questions);
-            return view;
+    @GetMapping("/lessons/{lessonId}/multi-choice")
+    public ModelAndView showGame(@PathVariable Long lessonId) {
+        MultipleChoice game = multiChoiceService.findGameByLessonId(lessonId);
+        if (game == null) {
+            return new ModelAndView("redirect:/lessons");
         }
+
+        List<McQuestionView> questions = multiChoiceService.loadQuestions(game);
+
+        ModelAndView view = new ModelAndView("games/multi-choice");
+        view.addObject("lessonId", lessonId);
+        view.addObject("questions", questions);
+        return view;
     }
+}
 
 
 
