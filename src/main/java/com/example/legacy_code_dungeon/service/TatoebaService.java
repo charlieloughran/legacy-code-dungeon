@@ -14,5 +14,9 @@ public class TatoebaService {
     RestClient defaultClient = RestClient.create();
     RestClient customClient = RestClient.builder()
             .baseUrl("https://api.tatoeba.org/v1/sentences?")
-            .defaultUriVariables("")
+//            .defaultUriVariables()
+            .build();
 }
+
+
+//https://api.tatoeba.org/v1/sentences?lang=eng&q=horse&word_count=-6&trans%3Alang=fra&sort=random
