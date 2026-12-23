@@ -638,6 +638,23 @@ form > div:has(> p + div label) {
     box-shadow: var(--shadow-sm);
 }
 
+/* Centre the question text */
+.question > p {
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+/* Centre the words inside each answer row */
+.question label {
+    justify-content: center;
+}
+
+/* Hide Next or Finish when JavaScript tells it to */
+#nextButton[hidden],
+#submitButton[hidden] {
+    display: none !important;
+}
+
 
 /* 7. Utilities
    ========================================================================== */

@@ -1,26 +1,74 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragments/layout :: layout('Multiple Choice', 'lessons', ~{::section})}">
-<section>
+<section class="mc-quiz">
     <h1>Multiple Choice</h1>
 
     <form th:action="@{/lessons/{lessonId}/multi-choice(lessonId=${lessonId})}" method="post">
-        <div th:each="q, iterStat : ${questions}">
-
+        <div class="question" th:each="q, iterStat : ${questions}">
             <p th:text="${q.questionText}"></p>
-
-            <div th:each="opt : ${q.options}">
-                <label>
-                    <input type="radio"
-                           th:name="'q_' + ${q.questionId}"
-                           th:value="${opt.id}"
-                           required />
-                    <span th:text="${opt.text}">pain</span>
-                </label>
+            <div class="answer-grid">
+                <div th:each="opt : ${q.options}">
+                    <label class="answer-card">
+                        <input class="visually-hidden"
+                               type="radio"
+                               th:name="'q_' + ${q.questionId}"
+                               th:value="${opt.id}"
+                               required />
+                        <span th:text="${opt.text}"></span>
+                    </label>
+                </div>
             </div>
         </div>
 
-        <button type="submit">Submit answers</button>
+        <button type="button" id="nextButton">Next</button>
+        <button type="submit" id="submitButton" hidden>Finish</button>
     </form>
+    <script>
+        // Collect all the question divs from the HTML
+        const questions = document.querySelectorAll('.question');
+
+        // Find the Next and Submit buttons
+        const nextButton = document.getElementById('nextButton');
+        const submitButton = document.getElementById('submitButton');
+
+        // Start at the first question (index 0)
+        let currentIndex = 0;
+
+        function showQuestion() {
+            // Loop through every question
+            questions.forEach((question, index) => {
+                // Hide it unless it is the current question
+                question.hidden = index !== currentIndex;
+            });
+
+            // Check whether we are on the last question
+            const isLast = currentIndex === questions.length - 1;
+
+            // Swap Next for Submit on the final question
+            nextButton.hidden = isLast;
+            submitButton.hidden = !isLast;
+        }
+
+        // Run this whenever the player clicks Next
+        nextButton.addEventListener('click', () => {
+            // Find which radio button is selected
+            const selected = questions[currentIndex]
+                .querySelector('input:checked');
+
+            // Stop if the player hasn't selected an answer
+            if (!selected) {
+                alert('Please select an answer');
+                return;
+            }
+
+            // Move to the next question and display it
+            currentIndex++;
+            showQuestion();
+        });
+
+        // Display the first question when the page loads
+        showQuestion();
+    </script>
 </section>
 </html>
